@@ -1,0 +1,286 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"> <meta charset="utf-8"> <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no"> <meta http-equiv="X-UA-Compatible" content="IE=edge"> <title> Sea Trials with a Sparus II AUV | Geonmo Yang </title> <meta name="author" content="Geonmo Yang"> <meta name="description" content="A four-day workshop with an autonomous underwater vehicle in Girona, Spain: taking it apart, launching it at sea, and running a wall-following controller on it in a test tank (30 Jun. – 3 Jul. 2025)"> <meta name="keywords" content="Geonmo Yang, 양건모, robust perception, robust state estimation, SLAM, LiDAR, localization, underwater robotics, depth estimation, image enhancement, robotics, Inha University, SPARO"> <meta property="og:site_name" content="Geonmo Yang"> <meta property="og:type" content="website"> <meta property="og:title" content="Sea Trials with a Sparus II AUV | Geonmo Yang"> <meta property="og:url" content="https://yang7422.github.io/cv-blog/projects/sparus2-sea-trials/"> <meta property="og:description" content="A four-day workshop with an autonomous underwater vehicle in Girona, Spain: taking it apart, launching it at sea, and running a wall-following controller on it in a test tank (30 Jun. – 3 Jul. 2025)"> <meta property="og:image" content="https://yang7422.github.io/cv-blog/assets/img/og-card.jpg"> <meta property="og:locale" content="en_US"> <meta name="twitter:card" content="summary_large_image"> <meta name="twitter:title" content="Sea Trials with a Sparus II AUV | Geonmo Yang"> <meta name="twitter:description" content="A four-day workshop with an autonomous underwater vehicle in Girona, Spain: taking it apart, launching it at sea, and running a wall-following controller on it in a test tank (30 Jun. – 3 Jul. 2025)"> <meta name="twitter:image" content="https://yang7422.github.io/cv-blog/assets/img/og-card.jpg"> <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https:; style-src 'self' 'unsafe-inline' https:; img-src 'self' data: https:; font-src 'self' data: https:; media-src 'self' https:; frame-src 'self' https:; connect-src 'self' https:;"> <style>
+  :root {
+    --max-content-width: 930px;
+  }
+</style> <link rel="stylesheet" href="/cv-blog/assets/css/tailwind.css?v=50c64c15cbb9fd1ce6056fdb8bcb4b62"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@7.2.0/css/all.min.css" integrity="sha256-MVopmdyC2tYTiJ8wlktf0uh0v4NgT+vNdyVFepi7Q0c=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/academicons@1.9.5/css/academicons.min.css" integrity="sha256-SzrCOBJbGVFMahewkgjwnApaV2+av1DwMAA+/QGLyZw=" crossorigin="anonymous"> <link defer rel="stylesheet" href="https://cdn.jsdelivr.net/npm/scholar-icons@1.0.3/css/scholar-icons.css" integrity="sha256-VY3hHVj/hNX3fYG6wtbA6TcKJQl7+FthzGSyIB64klY=" crossorigin="anonymous"> <link defer rel="stylesheet" type="text/css" href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700|Roboto+Slab:100,300,400,500,700|Material+Icons&amp;display=swap"> <link defer rel="stylesheet" href="/cv-blog/assets/css/jekyll-pygments-themes-github.css?v=591dab5a4e56573bf4ef7fd332894c99" media="" id="highlight_theme_light"> <link rel="shortcut icon" href="data:image/svg+xml,&lt;svg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20100%20100%22&gt;&lt;text%20y=%22.9em%22%20font-size=%2290%22&gt;%F0%9F%A7%AD&lt;/text&gt;&lt;/svg&gt;"> <link rel="stylesheet" href="/cv-blog/assets/css/main.css?v=f0b101217084a90093badfe99ff9a7d1"> <link rel="canonical" href="https://yang7422.github.io/cv-blog/projects/sparus2-sea-trials/"> <script src="/cv-blog/assets/js/theme.js?v=7af685e2ba20b37fef545c97b8064050"></script> <link defer rel="stylesheet" href="/cv-blog/assets/css/jekyll-pygments-themes-native.css?v=5847e5ed4a4568527aa6cfab446049ca" media="none" id="highlight_theme_dark"> <script>
+    initTheme();
+  </script> </head> <body class="fixed-top-nav "> <header> <nav id="navbar" class="navbar navbar-light navbar-expand-sm fixed-top" role="navigation"> <div class="container"> <a class="navbar-brand title font-weight-lighter" href="/cv-blog/"> <span class="font-weight-bold">Geonmo</span> Yang </a> <button class="navbar-toggler collapsed navbar-toggler-main" type="button" data-nav-toggle="navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation"> <span class="sr-only">Toggle navigation</span> <span class="icon-bar top-bar"></span> <span class="icon-bar middle-bar"></span> <span class="icon-bar bottom-bar"></span> </button> <div class="collapse navbar-collapse navbar-collapse-main" id="navbarNav"> <ul class="navbar-nav navbar-menu-list flex-nowrap"> <li class="nav-item "> <a class="nav-link" href="/cv-blog/">about </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv-blog/publications/">publications </a> </li> <li class="nav-item active"> <a class="nav-link" href="/cv-blog/projects/">projects <span class="sr-only">(current)</span> </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv-blog/cv/">CV </a> </li> <li class="nav-item "> <a class="nav-link" href="/cv-blog/ko/">한국어 </a> </li> <li class="nav-item"> <button id="search-toggle" type="button" title="Search" aria-label="Open search"> <span class="nav-link">ctrl k <i class="fa-solid fa-magnifying-glass"></i></span> </button> </li> <li class="toggle-container"> <button id="light-toggle" type="button" title="Change theme" aria-label="Change color theme"> <i class="fa-half-sun-moon" id="light-toggle-system"></i> <i class="fa-solid fa-moon" id="light-toggle-dark"></i> <i class="fa-solid fa-sun" id="light-toggle-light"></i> </button> </li> </ul> </div> </div> </nav> <progress id="progress" value="0"> <div class="progress-container"> <span class="progress-bar"></span> </div> </progress> </header> <div class="container mt-5" role="main"> <div class="post"> <header class="post-header"> <h1 class="post-title">Sea Trials with a Sparus II AUV</h1> <p class="post-description">A four-day workshop with an autonomous underwater vehicle in Girona, Spain: taking it apart, launching it at sea, and running a wall-following controller on it in a test tank (30 Jun. – 3 Jul. 2025)</p> </header> <article> <p class="prj-kolink"><a href="#ko" lang="ko">한국어 요약</a></p> <p>My underwater papers, <a href="https://sparolab.github.io/research/trident/" rel="external nofollow noopener" target="_blank">TRIDENT</a> and <span class="nobr"><a href="https://sparolab.github.io/research/joint_id/" rel="external nofollow noopener" target="_blank">Joint-ID</a></span>, start from the image. From 30 Jun. to 3 Jul. 2025, I learned what comes before it: getting an autonomous underwater vehicle (AUV) ready, into the water and out again. It was a <span class="nobr">hands-on</span> workshop hosted by the University of Girona, Spain; the RPM Robotics Lab of Seoul National University and our SPARO Lab took part. The vehicle, a <span class="nobr">torpedo-shaped</span> Sparus II, and its standard software are from <span class="nobr">IQUA Robotics</span>, and “we” on this page means the workshop group.</p> <div class="prj-stats"> <div class="prj-stat"> <span class="prj-stat-value">4<span class="prj-unit"> days</span></span><span class="prj-stat-label">in Girona: three of <span class="nobr">hands-on</span> training, one of research talks</span> </div> <div class="prj-stat"> <span class="prj-stat-value">200<span class="prj-unit"> m</span></span><span class="prj-stat-label">depth rating of the <a class="nobr" href="https://cirs.udg.edu/infrastructure/robots/sparus-auv" rel="external nofollow noopener" target="_blank">Sparus II</a>, 1.6 m long and 52 kg</span> </div> <div class="prj-stat"> <span class="prj-stat-value">1<span class="prj-unit"> day</span></span><span class="prj-stat-label">at sea, launching the vehicle with the boat's crane</span> </div> <div class="prj-stat"> <span class="prj-stat-value">6<span class="prj-unit"> h</span></span><span class="prj-stat-label">from a sketch on the whiteboard to our controller driving the vehicle in the tank</span> </div> </div> <h2 id="four-days">Four days</h2> <div class="prj-traits"> <div class="prj-trait"> <strong>30 Jun. · Inside the vehicle</strong> <p>On the bench we took the vehicle apart, section by section: thrusters and an inertial unit in the tail, an imaging sonar in the nose, power and network electronics in between. At midday we practiced launch and recovery at the test tank.</p> </div> <div class="prj-trait"> <strong>1 Jul. · Research talks</strong> <p>The groups presented their research to each other, ours on robust perception for marine robotics, and discussed working together.</p> </div> <div class="prj-trait"> <strong>2 Jul. · At sea</strong> <p>The boat's crane lifted the vehicle aboard and then, beside a breakwater, into the water. We made two runs and planned a path in the cabin between them.</p> </div> <div class="prj-trait"> <strong>3 Jul. · Our controller on the vehicle</strong> <p>In the morning we listed the inputs and outputs of a wall follower, a controller that keeps the vehicle at a fixed distance from a wall. That afternoon it ran as a ROS (Robot Operating System) node and drove the Sparus II in the tank.</p> </div> </div> <h2 id="a-day-at-sea-2jul2025">A day at sea, 2 Jul. 2025</h2> <div class="prj-media"> <figure> <figure> <picture> <source class="responsive-img-srcset" srcset="/cv-blog/assets/img/projects/sparus2-sea-trials/auv-at-the-surface.webp" sizes="95vw"></source> <img src="/cv-blog/assets/img/projects/sparus2-sea-trials/auv-at-the-surface.webp" width="2061" height="1374" alt="A person in a hat, seen from behind on a boat, points at a slim white and yellow underwater vehicle with a black mast floating on a calm blue bay; a beach and a town are in the background" data-zoomable="" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <figcaption class="prj-caption">10:36, the first run: the Sparus II on the surface, close to the boat.</figcaption> </figure> </div> <ul> <li> <strong><span class="nobr">09:15 – 10:02</span>, at the quay.</strong> The vehicle arrives on a trailer. An acoustic transceiver on a stainless pole goes into a well in the deck: it is the boat’s half of the <span class="nobr">ultra-short-baseline</span> (USBL) positioning system, which locates the vehicle under water, where GPS does not reach. Then the boat’s crane lifts the vehicle aboard.</li> <li> <strong>10:12, launch.</strong> Beside the breakwater the crane takes the vehicle off the deck. One person works the levers, another guides the tail, and within half a minute it is in the water. By 10:36 it is on its first run.</li> <li> <strong><span class="nobr">11:14 – 11:17</span>, planning in the cabin.</strong> IQUAview, the vehicle’s mission software, shows a strip of seabed that runs out from the breakwater as a sonar mosaic, a map stitched together from sonar scans. We draw a path of three parallel legs over it.</li> <li> <strong>13:22, second run.</strong> After a stop alongside the boat, the vehicle runs on the seaward side of the breakwater. By 14:25 the boat is back at the quay.</li> </ul> <div class="prj-media prj-media-2"> <figure> <figure> <picture> <source class="responsive-img-srcset" srcset="/cv-blog/assets/img/projects/sparus2-sea-trials/usbl-head.webp" sizes="95vw"></source> <img src="/cv-blog/assets/img/projects/sparus2-sea-trials/usbl-head.webp" width="2117" height="2276" alt="A black cylindrical acoustic transceiver held in a white plastic cage on a boat deck" data-zoomable="" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <figcaption class="prj-caption">09:31: the acoustic (USBL) transceiver in its white cage, before it goes under the boat.</figcaption> </figure> <figure> <figure> <picture> <source class="responsive-img-srcset" srcset="/cv-blog/assets/img/projects/sparus2-sea-trials/usbl-pole.webp" sizes="95vw"></source> <img src="/cv-blog/assets/img/projects/sparus2-sea-trials/usbl-pole.webp" width="2232" height="2400" alt="A vertical stainless pole latched into a round well in the deck beside the cabin door, with a yellow cable" data-zoomable="" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <figcaption class="prj-caption">09:33: the transceiver's pole latched into the well in the deck, with its yellow cable running down.</figcaption> </figure> <figure> <figure> <picture> <source class="responsive-img-srcset" srcset="/cv-blog/assets/img/projects/sparus2-sea-trials/loading-by-crane.webp" sizes="95vw"></source> <img src="/cv-blog/assets/img/projects/sparus2-sea-trials/loading-by-crane.webp" width="1754" height="1552" alt="A gray hydraulic crane lifts a yellow and white torpedo-shaped vehicle, strapped to a wheeled cart, against a clear blue sky" data-zoomable="" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <figcaption class="prj-caption">09:34: the boat's crane lifts the Sparus II from the quay, strapped to its cart.</figcaption> </figure> <figure> <figure> <picture> <source class="responsive-img-srcset" srcset="/cv-blog/assets/img/projects/sparus2-sea-trials/tail-cone.webp" sizes="95vw"></source> <img src="/cv-blog/assets/img/projects/sparus2-sea-trials/tail-cone.webp" width="2400" height="2124" alt="Two hands with a tool at the white tail cone of the vehicle on deck, between two ducted thrusters and behind a black mast, with an open equipment case beside it" data-zoomable="" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <figcaption class="prj-caption">09:36: work at the tail cone, behind the mast and between the two ducted thrusters. The two flat black parts on top are underwater connectors, one of them for the charger.</figcaption> </figure> <figure> <figure> <picture> <source class="responsive-img-srcset" srcset="/cv-blog/assets/img/projects/sparus2-sea-trials/launch-lift.webp" sizes="95vw"></source> <img src="/cv-blog/assets/img/projects/sparus2-sea-trials/launch-lift.webp" width="2088" height="2400" alt="The vehicle hangs from the crane hook in front of a blue sky while a person seen from behind steadies its tail with one hand" data-zoomable="" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <figcaption class="prj-caption">10:12, launch: the vehicle off its cart and on the hook, steadied by hand.</figcaption> </figure> <figure> <figure> <picture> <source class="responsive-img-srcset" srcset="/cv-blog/assets/img/projects/sparus2-sea-trials/launch-water.webp" sizes="95vw"></source> <img src="/cv-blog/assets/img/projects/sparus2-sea-trials/launch-water.webp" width="2088" height="2400" alt="At the open stern of the boat, seen from behind, one person bends down and holds the tail of the vehicle at the water surface while another stands by; behind them a breakwater with a small green lighthouse" data-zoomable="" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <figcaption class="prj-caption">23 s later: the vehicle at the surface behind the stern, beside the breakwater.</figcaption> </figure> <figure> <figure> <picture> <source class="responsive-img-srcset" srcset="/cv-blog/assets/img/projects/sparus2-sea-trials/cabin-planning.webp" sizes="95vw"></source> <img src="/cv-blog/assets/img/projects/sparus2-sea-trials/cabin-planning.webp" width="1194" height="995" alt="A finger points at an orange sonar mosaic on a map on a laptop screen, on a table in the boat's cabin" data-zoomable="" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <figcaption class="prj-caption">11:14: the sonar mosaic, a strip of seabed that runs out from the breakwater, open in IQUAview in the cabin.</figcaption> </figure> <figure> <figure> <picture> <source class="responsive-img-srcset" srcset="/cv-blog/assets/img/projects/sparus2-sea-trials/sonar-mosaic.webp" sizes="95vw"></source> <img src="/cv-blog/assets/img/projects/sparus2-sea-trials/sonar-mosaic.webp" width="1020" height="850" alt="Close-up of the screen: a green path with three parallel legs drawn over the orange sonar mosaic, next to the gray outline of the breakwater" data-zoomable="" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <figcaption class="prj-caption">11:17: the path with three parallel legs drawn over the mosaic. The gray shape is the breakwater on the map.</figcaption> </figure> <figure> <figure> <picture> <source class="responsive-img-srcset" srcset="/cv-blog/assets/img/projects/sparus2-sea-trials/tail-cable.webp" sizes="95vw"></source> <img src="/cv-blog/assets/img/projects/sparus2-sea-trials/tail-cable.webp" width="1628" height="1252" alt="A person seen from behind leans over the side of the boat, reaching for the tail of the floating white and yellow vehicle" data-zoomable="" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <figcaption class="prj-caption">12:00, between the two runs: the vehicle alongside the boat, one person reaching down to its tail.</figcaption> </figure> <figure> <figure> <picture> <source class="responsive-img-srcset" srcset="/cv-blog/assets/img/projects/sparus2-sea-trials/second-run.webp" sizes="95vw"></source> <img src="/cv-blog/assets/img/projects/sparus2-sea-trials/second-run.webp" width="1195" height="919" alt="The vehicle, small on dark blue open water, with its mast up; behind it a breakwater of concrete blocks and the masts of a marina" data-zoomable="" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <figcaption class="prj-caption">13:22: the second run, on the seaward side of the breakwater. Photo: IQUA Robotics.</figcaption> </figure> </div> <div class="prj-media"> <figure> <figure> <picture> <source class="responsive-img-srcset" srcset="/cv-blog/assets/img/projects/sparus2-sea-trials/back-on-deck.webp" sizes="95vw"></source> <img src="/cv-blog/assets/img/projects/sparus2-sea-trials/back-on-deck.webp" width="1809" height="710" alt="The yellow and white vehicle strapped to its wheeled cart on deck, with a row of people's legs behind it" data-zoomable="" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <figcaption class="prj-caption">16:23, in the harbor: the Sparus II on deck, strapped to its cart. Photo: IQUA Robotics.</figcaption> </figure> </div> <h2 id="inside-the-vehicle-and-in-the-tank-30jun">Inside the vehicle and in the tank, 30 Jun.</h2> <ul> <li> <strong>Section by section.</strong> The tail section, with its two thrusters and an iXblue inertial unit, connects to the hull through <span class="nobr">multi-pin</span> connectors. The payload section carries a <span class="nobr">Blueprint Subsea</span> Oculus M1200d imaging sonar, and a tray in the hull holds the electronics, among them an industrial Ethernet switch and a <span class="nobr">Power-over-Ethernet</span> injector.</li> <li> <strong>Recovery, practiced before the sea.</strong> At the test tank of CIRS, the university’s underwater robotics center, we pulled the Sparus II out of the water onto a wheeled cart three times between 12:44 and 12:51, with a rope and several pairs of hands.</li> <li> <strong>Checks, sonar, mission.</strong> In IQUAview we went through the <span class="nobr">on-deck</span> checklist (acoustic modem, GPS time source, thruster test), the safety limits (at most 50 m deep, at least 1.5 m above the bottom) and the sonar settings. Then we laid out a survey: a 20 × 20 m area in parallel lanes 5 m apart.</li> </ul> <div class="prj-media prj-media-2"> <figure> <figure> <picture> <source class="responsive-img-srcset" srcset="/cv-blog/assets/img/projects/sparus2-sea-trials/tail-inertial-unit.webp" sizes="95vw"></source> <img src="/cv-blog/assets/img/projects/sparus2-sea-trials/tail-inertial-unit.webp" width="2208" height="2400" alt="Hands hold the white tail section by its two thrusters, open end to the camera: a round metal unit with an iXblue label inside and two rectangular multi-pin connectors hanging out" data-zoomable="" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <figcaption class="prj-caption">10:36: the tail section, held by its two thrusters. The metal unit inside is made by iXblue; the connectors in front join it to the rest of the vehicle.</figcaption> </figure> <figure> <figure> <picture> <source class="responsive-img-srcset" srcset="/cv-blog/assets/img/projects/sparus2-sea-trials/payload-sonar.webp" sizes="95vw"></source> <img src="/cv-blog/assets/img/projects/sparus2-sea-trials/payload-sonar.webp" width="2208" height="2400" alt="An open yellow payload section standing on end: a black imaging sonar with a blue label at the top, two round black plates, a wide housing and foam blocks" data-zoomable="" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <figcaption class="prj-caption">10:42: a payload section opened, standing on its end. The black box with the blue label at the top is the Oculus imaging sonar.</figcaption> </figure> </div> <div class="prj-media"> <figure> <figure> <picture> <source class="responsive-img-srcset" srcset="/cv-blog/assets/img/projects/sparus2-sea-trials/cirs-tank.webp" sizes="95vw"></source> <img src="/cv-blog/assets/img/projects/sparus2-sea-trials/cirs-tank.webp" width="2400" height="1655" alt="A large indoor water tank with clear blue water; the slim yellow and white vehicle floats in the middle, and the letters CIRS stand mirrored on the glass front" data-zoomable="" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <figcaption class="prj-caption">16:06: the Sparus II afloat in the test tank of CIRS, University of Girona.</figcaption> </figure> </div> <div class="prj-media prj-media-2"> <figure> <video width="1080" height="708" src="/cv-blog/assets/video/projects/sparus2-sea-trials/recovery-practice.mp4" poster="/cv-blog/assets/img/projects/sparus2-sea-trials/recovery-practice-poster.webp" data-autoplay="" loop="" muted="" playsinline="" controls="" preload="none"></video> <figcaption class="prj-caption">12:47: recovery practice. The vehicle comes out tail first on a wheeled cart, with a rope and several people on the edge.</figcaption> </figure> <figure> <figure> <picture> <source class="responsive-img-srcset" srcset="/cv-blog/assets/img/projects/sparus2-sea-trials/tank-window.webp" sizes="95vw"></source> <img src="/cv-blog/assets/img/projects/sparus2-sea-trials/tank-window.webp" width="2400" height="1573" alt="The Sparus II hangs level in clear blue water on a thin tether with a small float, seen through an underwater window" data-zoomable="" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <figcaption class="prj-caption">16:22: under water on its tether, seen through the window of the control room. Its instruments show through the openings in the nose and the belly.</figcaption> </figure> <figure> <figure> <picture> <source class="responsive-img-srcset" srcset="/cv-blog/assets/img/projects/sparus2-sea-trials/sonar-settings.webp" sizes="95vw"></source> <img src="/cv-blog/assets/img/projects/sparus2-sea-trials/sonar-settings.webp" width="2400" height="1655" alt="A screen with a fan-shaped sonar image and, in front of it, a settings dialog with sliders" data-zoomable="" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <figcaption class="prj-caption">16:41: the live image of the Oculus sonar in the tank, behind its settings: frequency mode, range, number of beams, speed of sound.</figcaption> </figure> <figure> <figure> <picture> <source class="responsive-img-srcset" srcset="/cv-blog/assets/img/projects/sparus2-sea-trials/mission-plan.webp" sizes="95vw"></source> <img src="/cv-blog/assets/img/projects/sparus2-sea-trials/mission-plan.webp" width="1148" height="792" alt="IQUAview: a small red survey area with parallel lanes on a street map, and a mission panel with 15 waypoints, 186 m and 8 min 16 s" data-zoomable="" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <figcaption class="prj-caption">16:59: laying out a survey in IQUAview, as an exercise on the map of the building: 15 waypoints, 186 m at 0.5 m/s, 8 min 16 s.</figcaption> </figure> </div> <h2 id="a-wall-follower-on-the-real-vehicle-3jul">A wall follower on the real vehicle, 3 Jul.</h2> <ul> <li> <strong>The task.</strong> Move along a wall at a desired distance from it. The exercise was IQUA’s, and part of the node was already written, such as the code that draws the detected wall on the screen. On the whiteboard we listed what goes in (wall position and direction, desired distance, speed and depth, current pose) and what comes out (forward speed, called surge, depth and heading).</li> <li> <strong>The control law.</strong> The requested heading is the wall’s direction plus <span class="nobr">atan2(d − d<sub>des</sub>, 5v)</span>, with the measured distance d, the desired distance d<sub>des</sub> and the desired speed v. In other words, the vehicle aims at a point five seconds ahead on the line it should follow. It slows down while it is not yet parallel to the wall.</li> <li> <strong>On the vehicle.</strong> The node sends requests at 10 Hz to COLA2, IQUA’s <span class="nobr">ROS-based</span> control software, which can disable the node in a safety event. In the first run, set to 3.0 m at 0.2 m/s, the logged distance went from 3.08 m to 3.04 m by the time we stopped it. In the second, set to 2.0 m at 0.3 m/s, it came down from 2.67 to 1.93 m in 10 s. Then the estimated direction of the wall turned by about 8° and the logged distance jumped to 1.37 m; it was back above 1.7 m when the log left the picture.</li> </ul> <div class="prj-media prj-media-2"> <figure> <figure> <picture> <source class="responsive-img-srcset" srcset="/cv-blog/assets/img/projects/sparus2-sea-trials/whiteboard.webp" sizes="95vw"></source> <img src="/cv-blog/assets/img/projects/sparus2-sea-trials/whiteboard.webp" width="2400" height="2400" alt="A person seen from behind points at the current pose in the list of inputs on a whiteboard; the outputs of the wall follower stand below it" data-zoomable="" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <figcaption class="prj-caption">10:02: inputs and outputs of the wall follower on the whiteboard.</figcaption> </figure> <figure> <figure> <picture> <source class="responsive-img-srcset" srcset="/cv-blog/assets/img/projects/sparus2-sea-trials/tank-hoist.webp" sizes="95vw"></source> <img src="/cv-blog/assets/img/projects/sparus2-sea-trials/tank-hoist.webp" width="1734" height="1734" alt="The vehicle hangs on a hoist at the surface of the tank; a checkerboard and a color chart lie on the tank floor" data-zoomable="" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <figcaption class="prj-caption">11:06: the Sparus II on the hoist at the surface of the tank. A checkerboard and a color chart lie on the tank floor.</figcaption> </figure> </div> <div class="prj-media"> <figure> <video width="1920" height="900" src="/cv-blog/assets/video/projects/sparus2-sea-trials/wall-follower-tank.mp4" poster="/cv-blog/assets/img/projects/sparus2-sea-trials/wall-follower-tank-poster.webp" data-autoplay="" loop="" muted="" playsinline="" controls="" preload="none"></video> <figcaption class="prj-caption">16:20, the second run: the node is enabled in the terminal (its clock shows UTC), then the Sparus II swims past the windows of the control room, its tether behind it.</figcaption> </figure> <figure> <figure> <picture> <source class="responsive-img-srcset" srcset="/cv-blog/assets/img/projects/sparus2-sea-trials/control-room.webp" sizes="95vw"></source> <img src="/cv-blog/assets/img/projects/sparus2-sea-trials/control-room.webp" width="1776" height="1296" alt="Control room: two people seen from behind at laptops with code, three screens above them with code, a log and a plot, and the vehicle under water behind the window" data-zoomable="" loading="lazy" onerror="this.onerror=null; document.querySelectorAll('.responsive-img-srcset').forEach(function (n) { n.remove(); });"> </picture> </figure> <figcaption class="prj-caption">The same run from the control room: the node's code and log on the screens, the vehicle in the tank behind the window. Photo: IQUA Robotics.</figcaption> </figure> </div> <div class="prj-ko" id="ko" lang="ko"> <p><strong>한국어 요약</strong></p> <p>2025년 6월 30일부터 7월 3일까지 스페인 지로나대학교에서 열린 Sparus II 워크숍에 참가했습니다. Sparus II는 IQUA Robotics가 만든 어뢰형 자율무인잠수정⁠(AUV)⁠입니다. 첫날에는 선체를 분해하며 관성 센서, 이미징 소나, <span class="nobr">전원·네트워크</span> 부품을 살펴보고, 시험 수조에서 진수와 회수를 연습했습니다. 둘째 날에는 서울대, 인하대, IQUA Robotics가 각자의 연구를 발표했습니다. 셋째 날에는 배에 음향 측위 장비⁠(USBL)⁠를 설치하고 바다로 나가, 크레인으로 잠수정을 진수해 두 차례 운용했습니다. 선실에서는 소나 영상을 이어 붙인 해저 지도 위에 경로를 그렸습니다.</p> <p>마지막 날에는 벽과 일정한 거리를 두고 나아가게 하는 벽 추종 제어기를 실제 잠수정에 올렸습니다. 과제는 IQUA Robotics가 준비했고, 벽을 화면에 표시하는 코드 등 노드 일부는 미리 작성되어 있었습니다. 오전에 화이트보드에 입력과 출력을 정리했고, 약 6시간 뒤 수조에서 이 제어기로 잠수정을 움직였습니다. 목표 거리를 3.0 m로 둔 첫 주행에서는 벽까지의 거리가 3.08 m에서 3.04 m로, 2.0 m로 둔 두 번째 주행에서는 10초 동안 2.67 m에서 1.93 m로 줄었습니다. 그 직후 추정한 벽 방향이 약 8° 돌면서 기록된 거리가 1.37 m로 튀었고, 로그가 화면에서 사라질 때는 다시 1.7 m를 넘었습니다. 이 페이지의 작업은 워크숍 참가자들이 함께한 것이며, 잠수정과 기본 소프트웨어는 IQUA Robotics의 것입니다.</p> </div> <nav class="prj-more" aria-label="More projects"> <p class="prj-more-title">More projects</p> <ul> <li> <a href="/cv-blog/projects/person-following-robot/">Person-Following Robot and Its Boards</a> </li> <li> <a href="/cv-blog/projects/spider-robot/">Legged Robot from Raw Servo Packets</a> </li> <li> <a href="/cv-blog/projects/linear-rail-sync/">Synchronized Twin Linear Rails</a> </li> <li> <a href="/cv-blog/projects/atmega128/">ATmega128 from the Registers Up</a> </li> <li><a href="/cv-blog/projects/">All projects</a></li> </ul> </nav> <script>
+  (function () {
+    if (window.__glueWords) return;
+    window.__glueWords = true;
+    function run() {
+      var root = document.querySelector('.post-header') || document.body;
+      var has = /[A-Za-z0-9]-[A-Za-z0-9]/;
+      var word = /[A-Za-z0-9][A-Za-z0-9.+\/]*(?:-[A-Za-z0-9.+\/]*[A-Za-z0-9])+/g;
+      var date = /\b((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?)\s+(\d{1,2},)\s+(\d{4})\b/g;
+      var nodes = [];
+      var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      for (var n = walker.nextNode(); n; n = walker.nextNode()) {
+        var p = n.parentElement;
+        if (!p || p.closest('script, style, pre, code, textarea, svg, .nobr')) continue;
+        if (date.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(date, '$1\u00a0$2\u00a0$3');
+        date.lastIndex = 0;
+        if (has.test(n.nodeValue)) nodes.push(n);
+      }
+      nodes.forEach(function (n) {
+        var text = n.nodeValue;
+        var frag = document.createDocumentFragment();
+        var last = 0;
+        var m;
+        word.lastIndex = 0;
+        while ((m = word.exec(text))) {
+          if (m.index > last) frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+          var s = document.createElement('span');
+          s.className = 'nobr';
+          s.textContent = m[0];
+          frag.appendChild(s);
+          last = m.index + m[0].length;
+        }
+        if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
+        n.parentNode.replaceChild(frag, n);
+      });
+      Array.prototype.forEach.call(root.querySelectorAll('.publications .author'), function (a) {
+        var names = document.createTreeWalker(a, NodeFilter.SHOW_TEXT);
+        for (var t = names.nextNode(); t; t = names.nextNode()) {
+          if (t.parentElement.closest('.more-authors')) continue; // the theme compares this text on click
+          t.nodeValue = t.nodeValue.replace(/(\S+)\s+(?=(\S+))/g, function (all, x, y) {
+            return /,$/.test(x) || x === 'and' || y === 'and' ? all : x + '\u00a0';
+          });
+        }
+      });
+      Array.prototype.forEach.call(root.querySelectorAll('.news th'), function (th) {
+        if (th.children.length === 0) th.textContent = th.textContent.trim().replace(/\s+/g, '\u00a0');
+      });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+    else run();
+  })();
+</script> <script>
+  (function () {
+    var clips = document.querySelectorAll('video[data-autoplay]');
+    if (!clips.length || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var onScreen = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          var clip = entry.target;
+          clip.dataset.onScreen = entry.isIntersecting;
+          if (entry.isIntersecting) {
+            var started = clip.play();
+            if (started) started.catch(function () {});
+          } else {
+            clip.pause();
+          }
+        });
+      },
+      { threshold: 0.25 }
+    );
+    Array.prototype.forEach.call(clips, function (clip) {
+      clip.addEventListener('pause', function () {
+        if (clip.dataset.onScreen === 'true') onScreen.unobserve(clip);
+      });
+      onScreen.observe(clip);
+    });
+  })();
+</script> </article> </div> </div> <footer class="fixed-bottom" role="contentinfo"> <div class="container mt-0"> © Copyright 2026 Geonmo Yang. Powered by <a href="https://jekyllrb.com/" target="_blank" rel="external nofollow noopener">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio" rel="external nofollow noopener" target="_blank">al-folio</a> theme. Hosted by <a href="https://pages.github.com/" target="_blank" rel="external nofollow noopener">GitHub Pages</a>. </div> </footer> <script>
+  window.alFolio = {
+    compatBootstrap: false
+  };
+</script> <script src="/cv-blog/assets/js/nav-toggle.js?v=141bd79a73ebc0f0b6ea58e440ae79fc"></script> <script defer src="https://cdn.jsdelivr.net/npm/masonry-layout@4.2.2/dist/masonry.pkgd.min.js" integrity="sha256-Nn1q/fx0H7SNLZMQ5Hw5JLaTRZp0yILA/FRexe19VdI=" crossorigin="anonymous"></script> <script defer src="https://cdn.jsdelivr.net/npm/imagesloaded@5.0.0/imagesloaded.pkgd.min.js" integrity="sha256-htrLFfZJ6v5udOG+3kNLINIKh2gvoKqwEhHYfTTMICc=" crossorigin="anonymous"></script> <script defer src="/cv-blog/assets/js/masonry.js?v=e49affc7bd2646f6acdad1dbe02c2359" type="text/javascript"></script> <script defer type="text/javascript" id="MathJax-script" src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI=" crossorigin="anonymous"></script> <script src="/cv-blog/assets/al_math/js/mathjax-setup.js"></script> <script defer src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6" crossorigin="anonymous"></script> <script src="/cv-blog/assets/js/tooltips-setup.js?v=fe487e99db6c43751e6e7bdb2d6a0611"></script> <script src="/cv-blog/assets/js/no_defer.js?v=53b1b1a645525975c963ce8bf8bfefcf"></script> <script defer src="/cv-blog/assets/js/common.js?v=87baac90f765f2f3362dcf6aaf312a8a"></script> <script defer src="/cv-blog/assets/js/copy_code.js?v=c8a01c11a92744d44b093fc3bda915df" type="text/javascript"></script> <script defer src="/cv-blog/assets/js/jupyter_new_tab.js?v=896d254890d9b47f0281f63bfccf0dee"></script> <script async src="https://d1bxh8uas1mnw7.cloudfront.net/assets/embed.js"></script> <script async src="https://badge.dimensions.ai/badge.js"></script> <script defer src="https://cdn.jsdelivr.net/npm/medium-zoom@1.1.0/dist/medium-zoom.min.js" integrity="sha256-ZgMyDAIYDYGxbcpJcfUnYwNevG/xi9OHKaR/8GK+jWc=" crossorigin="anonymous"></script> <script defer src="/cv-blog/assets/al_img_tools/js/zoom.js"></script> <script defer src="/cv-blog/assets/js/progress-bar.js?v=499464c5c63ced6cf7ad62509f1e2610" type="text/javascript"></script> <script src="https://cdn.jsdelivr.net/npm/vanilla-back-to-top@7.2.1/dist/vanilla-back-to-top.min.js" integrity="sha256-uMJJ3EoTyfRBoTbR+lrfu1uRQ87RZG8AR3cVNuQVeFg=" crossorigin="anonymous"></script> <script>
+    addBackToTop();
+  </script> <script type="module" src="/cv-blog/assets/al_search/js/search/ninja-keys.min.js"></script> <ninja-keys hidebreadcrumbs noautoloadmdicons placeholder="Type to start searching"></ninja-keys> <script src="/cv-blog/assets/al_search/js/search-setup.js"></script> <script>
+// get the ninja-keys element
+const ninja = document.querySelector('ninja-keys');
+
+// add the home and posts menu items
+ninja.data = [{
+    id: "nav-about",
+    title: "about",
+    section: "Navigation",
+    handler: () => {
+      window.location.href = "/cv-blog/";
+    },
+  },{id: "nav-publications",
+          title: "publications",
+          description: "Under review, peer-reviewed publications, and patents. * marks equal contribution.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv-blog/publications/";
+          },
+        },{id: "nav-projects",
+          title: "projects",
+          description: "Robots in the water and circuits on the bench, beyond my&amp;nbsp;papers.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv-blog/projects/";
+          },
+        },{id: "nav-cv",
+          title: "CV",
+          description: "Robust perception &amp;amp; robust state estimation for robots. *&amp;nbsp;co-&amp;#8288;first author, †&amp;nbsp;co-&amp;#8288;corresponding author. 한국어&amp;nbsp;요약은 상단 메뉴의 한국어 페이지에 있습니다.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv-blog/cv/";
+          },
+        },{id: "nav-한국어",
+          title: "한국어",
+          description: "양건모 — 인하대학교 SPARO 연구실 석박사 통합과정. 강건한 인지와 강건한 상태 추정, 수중 로봇, LiDAR SLAM.",
+          section: "Navigation",
+          handler: () => {
+            window.location.href = "/cv-blog/ko/";
+          },
+        },{id: "news-joined-sparo-lab-at-inha-university-as-an-integrated-m-s-ph-d-student",
+          title: 'Joined SPARO Lab at Inha University as an integrated M.S.–Ph.D. student.',
+          description: "",
+          section: "News",},{id: "news-team-nerd-four-received-the-excellence-award-at-the-20th-embedded-software-contest-industry-academia-project-track",
+          title: 'Team NeRd Four received the Excellence Award at the 20th Embedded Software Contest...',
+          description: "",
+          section: "News",},{id: "news-sparse-depth-guided-image-enhancement-co-first-author-was-accepted-to-mdpi-sensors",
+          title: 'Sparse depth-guided image enhancement (co-first author) was accepted to MDPI Sensors.',
+          description: "",
+          section: "News",},{id: "news-joint-id-first-author-was-accepted-to-ieee-sensors-journal",
+          title: 'Joint-ID (first author) was accepted to IEEE Sensors Journal.',
+          description: "",
+          section: "News",},{id: "news-received-the-outstanding-research-award-excellence-of-journal-publication-from-the-graduate-school-inha-university",
+          title: 'Received the Outstanding Research Award (Excellence of Journal Publication) from the Graduate School,...',
+          description: "",
+          section: "News",},{id: "news-patent-registered-image-dehazing-system-through-sensor-fusion-kr-10-2673404",
+          title: 'Patent registered: Image Dehazing System through Sensor Fusion (KR 10-2673404).',
+          description: "",
+          section: "News",},{id: "news-joined-riibotics-as-a-research-intern-sep-2024-feb-2025-working-on-robust-lidar-slam-and-localization",
+          title: 'Joined Riibotics as a research intern (Sep. 2024 – Feb. 2025), working on...',
+          description: "",
+          section: "News",},{id: "news-trident-first-author-was-accepted-to-ieee-sensors-journal",
+          title: 'TRIDENT (first author) was accepted to IEEE Sensors Journal.',
+          description: "",
+          section: "News",},{id: "news-polaris-co-author-was-accepted-to-icra-2025",
+          title: 'PoLaRIS (co-author) was accepted to ICRA 2025.',
+          description: "",
+          section: "News",},{id: "news-iml-slam-co-author-received-the-excellent-research-award-kits-2025-spring-conference",
+          title: 'IML-SLAM (co-author) received the Excellent Research Award @ KITS 2025 Spring Conference.',
+          description: "",
+          section: "News",},{id: "news-took-part-in-a-four-day-workshop-on-the-sparus-ii-underwater-vehicle-at-the-university-of-girona-spain-including-a-day-of-sea-trials",
+          title: 'Took part in a four-day workshop on the Sparus II underwater vehicle at the...',
+          description: "",
+          section: "News",},{id: "news-staticnerf-co-author-was-accepted-to-ieee-robotics-and-automation-letters-ra-l",
+          title: 'StaticNeRF (co-author) was accepted to IEEE Robotics and Automation Letters (RA-L).',
+          description: "",
+          section: "News",},{id: "news-received-the-grand-prize-graduate-research-award-and-an-honorable-mention-graduate-research-presentation-award-inha-university",
+          title: 'Received the Grand Prize, Graduate Research Award and an Honorable Mention, Graduate Research...',
+          description: "",
+          section: "News",},{id: "news-kiss-imu-and-gsat-co-author-were-accepted-to-icra-2026",
+          title: 'KISS-IMU and GSAT (co-author) were accepted to ICRA 2026.',
+          description: "",
+          section: "News",},{id: "news-received-the-silver-prize-at-the-32nd-samsung-humantech-paper-award-mechanical-engineering",
+          title: 'Received the Silver Prize at the 32nd Samsung HumanTech Paper Award (Mechanical Engineering)....',
+          description: "",
+          section: "News",},{id: "news-patent-registered-underwater-image-enhancement-and-depth-estimation-system-kr-10-2928592",
+          title: 'Patent registered: Underwater Image Enhancement and Depth Estimation System (KR 10-2928592).',
+          description: "",
+          section: "News",},{id: "news-kiss-imu-co-author-was-named-an-award-finalist-icra-2026",
+          title: 'KISS-IMU (co-author) was named an award finalist @ ICRA 2026.',
+          description: "",
+          section: "News",},{id: "news-commerge-co-author-was-accepted-to-the-international-journal-of-robotics-research-ijrr",
+          title: 'Commerge (co-author) was accepted to the International Journal of Robotics Research (IJRR).',
+          description: "",
+          section: "News",},{id: "news-skid-slam-co-author-was-accepted-to-ieee-transactions-on-field-robotics",
+          title: 'SKiD-SLAM (co-author) was accepted to IEEE Transactions on Field Robotics.',
+          description: "",
+          section: "News",},{id: "news-our-team-won-2nd-place-out-of-131-teams-at-the-imu-odometry-challenge-iros-2026",
+          title: 'Our team won 2nd place out of 131 teams at the IMU Odometry Challenge...',
+          description: "",
+          section: "News",},{id: "projects-atmega128-from-the-registers-up",
+          title: 'ATmega128 from the Registers Up',
+          description: "ATmega128 at register level: timer math checked on the scope, a keypad bug traced over four seminars, Aug. –⁠ Dec. 2019",
+          section: "Projects",handler: () => {
+              window.location.href = "/cv-blog/projects/atmega128/";
+            },},{id: "projects-synchronized-twin-linear-rails",
+          title: 'Synchronized Twin Linear Rails',
+          description: "Two belt rails, two ATmega128s: PID position control, a GPIO handshake, homing and fault recovery, Aug. 2020 –⁠ Feb. 2021",
+          section: "Projects",handler: () => {
+              window.location.href = "/cv-blog/projects/linear-rail-sync/";
+            },},{id: "projects-person-following-robot-and-its-boards",
+          title: 'Person-Following Robot and Its Boards',
+          description: "Radio-synced ultrasonic ranging and five boards I designed and built: two in 2020, three for the graduation project (Mar. 2020 –⁠ Oct. 2021)",
+          section: "Projects",handler: () => {
+              window.location.href = "/cv-blog/projects/person-following-robot/";
+            },},{id: "projects-sea-trials-with-a-sparus-ii-auv",
+          title: 'Sea Trials with a Sparus II AUV',
+          description: "A four-day workshop with an autonomous underwater vehicle in Girona, Spain: taking it apart, launching it at sea, and running a wall-following controller on it in a test tank (30 Jun. – 3 Jul. 2025)",
+          section: "Projects",handler: () => {
+              window.location.href = "/cv-blog/projects/sparus2-sea-trials/";
+            },},{id: "projects-legged-robot-from-raw-servo-packets",
+          title: 'Legged Robot from Raw Servo Packets',
+          description: "Winter project, Dec. 2019 –⁠ Mar. 2020: a legged robot on DYNAMIXEL servos, packets and kinematics worked out by hand",
+          section: "Projects",handler: () => {
+              window.location.href = "/cv-blog/projects/spider-robot/";
+            },},{
+        id: 'social-cv',
+        title: 'CV',
+        section: 'Socials',
+        handler: () => {
+          window.open("/cv-blog/assets/pdf/Geonmo_Yang_CV.pdf", "_blank");
+        },
+      },{
+        id: 'social-email',
+        title: 'email',
+        section: 'Socials',
+        handler: () => {
+          window.open("mailto:%79%67%6D%37%34%32%32@%67%6D%61%69%6C.%63%6F%6D", "_blank");
+        },
+      },{
+        id: 'social-scholar',
+        title: 'Google Scholar',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://scholar.google.com/citations?user=kiBTkqMAAAAJ", "_blank");
+        },
+      },{
+        id: 'social-orcid',
+        title: 'ORCID',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://orcid.org/0009-0009-1273-9631", "_blank");
+        },
+      },{
+        id: 'social-github',
+        title: 'GitHub',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://github.com/yang7422", "_blank");
+        },
+      },{
+        id: 'social-linkedin',
+        title: 'LinkedIn',
+        section: 'Socials',
+        handler: () => {
+          window.open("https://www.linkedin.com/in/geonmoyang7422", "_blank");
+        },
+      },{
+      id: 'light-theme',
+      title: 'Change theme to light',
+      description: 'Change the theme of the site to Light',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("light");
+      },
+    },
+    {
+      id: 'dark-theme',
+      title: 'Change theme to dark',
+      description: 'Change the theme of the site to Dark',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("dark");
+      },
+    },
+    {
+      id: 'system-theme',
+      title: 'Use system default theme',
+      description: 'Change the theme of the site to System Default',
+      section: 'Theme',
+      handler: () => {
+        setThemeSetting("system");
+      },
+    },];
+
+</script> <script src="/cv-blog/assets/al_search/js/shortcut-key.js"></script> </body> </html>
