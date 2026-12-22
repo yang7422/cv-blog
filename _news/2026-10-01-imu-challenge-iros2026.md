@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Our team won **2nd place out of 131 teams** at the IMU Odometry Challenge @ IROS 2026 🏆
+Our team won **2nd place out of 131&nbsp;teams** at the [IMU Odometry Challenge](https://sparolab.github.io/research/imu_challenge/) @ IROS 2026 🏆

@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Joined **Riibotics** as a research intern (Sep. 2024 – Feb. 2025), working on robust LiDAR SLAM and localization.
+Joined **Riibotics** as a research intern <span class="nobr">(Sep. 2024 – Feb. 2025),</span> working on robust LiDAR SLAM and localization.

@@ -204,8 +204,9 @@ def keep_names(s):
 
 
 def keep_segments(parts):
-    """'A · B · C' that can break only after a dot (&nbsp; keeps the dot off a new line)."""
-    return "&nbsp;· ".join(nobr(p) for p in parts if p)
+    """'A · B (C) · D' that can break only after a dot (&nbsp; keeps the dot off a new line)
+    or before a bracket: "IEEE ICRA 2025 Workshop (Field Robotics)" is too long for a phone."""
+    return "&nbsp;· ".join(re.sub(r" (?=\()", '</span> <span class="nobr">', nobr(p)) for p in parts if p)
 
 
 # Applied to every displayed string just before the YAML is written (glue_all). URLs, ISO
@@ -238,7 +239,10 @@ def _outside(s, fn):
 
 
 def _glue_last_two(s):
-    """Replace the last breakable space with &nbsp;, so no line ends up holding one word."""
+    """Replace the last breakable space with &nbsp;, so no line ends up holding one word.
+
+    If two or more words already follow it ("Younggun Cho · ★ Spotlight"), the space stays: gluing
+    more would make a run too long for a phone, which then breaks before the dot."""
     parts = re.split(r"(<[^>]+>|\]\([^)]*\))", s)
     depth = []
     spans = []  # (index, inside_nobr) for plain-text parts
@@ -256,7 +260,9 @@ def _glue_last_two(s):
         # the space may also sit just before a tag ("· <i …></i>&nbsp;Spotlight")
         j = parts[i].rfind(" ") if i < len(parts) - 1 else parts[i].rstrip().rfind(" ")
         if j >= 0:
-            parts[i] = parts[i][:j] + "&nbsp;" + parts[i][j + 1 :]
+            tail = re.sub(r"<[^>]+>|\]\([^)]*\)", "", parts[i][j + 1 :] + "".join(parts[i + 1 :])).replace("&nbsp;", " ")
+            if len(tail.split()) < 2:
+                parts[i] = parts[i][:j] + "&nbsp;" + parts[i][j + 1 :]
             break
     return "".join(parts)
 
@@ -342,7 +348,7 @@ def publications(body):
         published.append(
             {
                 "title": name,
-                "publisher": keep_segments([kind, keep_parens(venue), date]),
+                "publisher": keep_segments([kind, venue, date]),
                 "releaseDate": iso(date),
                 "url": url,
                 "summary": " · ".join([keep_names(authors)] + tags),

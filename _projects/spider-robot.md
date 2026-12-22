@@ -4,10 +4,13 @@ title: Legged Robot from Raw Servo Packets
 description: "Winter project, Dec. 2019 –⁠ Mar. 2020: a legged robot on DYNAMIXEL servos, packets and kinematics worked out by hand"
 img: assets/img/projects/spider-robot/thumb.webp
 importance: 2
+category: undergraduate
 ---
 
 <!-- Session data: _data/ihlab_seminars.yml, project 'spider' (14 seminars, 2019-12-31 – 2020-03-19). Styles: "Project pages" in _sass/_custom.scss. -->
 {%- assign sessions = site.data.ihlab_seminars | where: 'project', 'spider' -%}
+
+<p class="prj-kolink"><a href="#ko" lang="ko">한국어 요약</a></p>
 
 From Dec.&nbsp;2019 to Mar.&nbsp;2020, as an undergraduate researcher at IHLAB (Tech University of Korea), I worked on a legged “spider” robot driven by DYNAMIXEL servos as my winter project. Starting from an ATmega128 training board, I wrote the servo protocol byte by byte, worked out the kinematics for a <span class="nobr">3-axis</span> arm and then for the legs, and debugged the servo bus on an oscilloscope. The first goal in my December plan was a <span class="nobr">four-legged</span> spider robot; by March it crawled and turned on three legs and a caster, open loop. The legs, the suction feet and the green controller PCB were the lab’s; the firmware, the kinematics, a <span class="nobr">half-duplex</span> adapter, the <span class="nobr">RS-485</span> fixes and the final <span class="nobr">hand-wired</span> controller are mine.
 
@@ -53,18 +56,18 @@ From Dec.&nbsp;2019 to Mar.&nbsp;2020, as an undergraduate researcher at IHLAB (
 
 <div class="prj-media prj-media-2">
   <figure>
-    <video src="{{ '/assets/video/projects/spider-robot/walk-oblique-2020-03.mp4' | relative_url }}" poster="{{ '/assets/img/projects/spider-robot/walk-oblique-2020-03-poster.webp' | relative_url }}" autoplay loop muted playsinline controls preload="metadata"></video>
+    <video src="{{ '/assets/video/projects/spider-robot/walk-oblique-2020-03.mp4' | relative_url }}" poster="{{ '/assets/img/projects/spider-robot/walk-oblique-2020-03-poster.webp' | relative_url }}" data-autoplay loop muted playsinline controls preload="none"></video>
     <figcaption class="prj-caption">12&nbsp;Mar.&nbsp;2020: the robot crawls on three legs and a caster, open loop, with my <span class="nobr">hand-wired</span> controller on&nbsp;top.</figcaption>
   </figure>
   <figure>
-    <video src="{{ '/assets/video/projects/spider-robot/turn-topdown-2020-03.mp4' | relative_url }}" poster="{{ '/assets/img/projects/spider-robot/turn-topdown-2020-03-poster.webp' | relative_url }}" autoplay loop muted playsinline controls preload="metadata"></video>
+    <video src="{{ '/assets/video/projects/spider-robot/turn-topdown-2020-03.mp4' | relative_url }}" poster="{{ '/assets/img/projects/spider-robot/turn-topdown-2020-03-poster.webp' | relative_url }}" data-autoplay loop muted playsinline controls preload="none"></video>
     <figcaption class="prj-caption">The final run on 17&nbsp;Mar.&nbsp;2020, seen from above: the robot turns. The fourth corner holds a bare hip bracket, not a&nbsp;leg.</figcaption>
   </figure>
 </div>
 
 <div class="prj-media">
   <figure>
-    {% include figure.liquid path="assets/img/projects/spider-robot/perfboard-controller-2020-03.webp" alt="Hand-wired perfboard controller, top side mounted on the robot and the underside wiring: ATmega128 core module, buck converter module, Bluetooth module, MAX485 transceiver and servo connectors" zoomable=true %}
+    {% include figure.liquid path="assets/img/projects/spider-robot/perfboard-controller-2020-03.webp" width="1490" height="610" alt="Hand-wired perfboard controller, top side mounted on the robot and the underside wiring: ATmega128 core module, buck converter module, Bluetooth module, MAX485 transceiver and servo connectors" zoomable=true %}
     <figcaption class="prj-caption">My <span class="nobr">hand-wired</span> controller (Mar.&nbsp;2020), top and underside: ATmega128 core module, buck module, Bluetooth module, MAX485 and four servo connectors, wired point to&nbsp;point.</figcaption>
   </figure>
 </div>
@@ -78,18 +81,18 @@ From Dec.&nbsp;2019 to Mar.&nbsp;2020, as an undergraduate researcher at IHLAB (
 
 <div class="prj-media">
   <figure>
-    {% include figure.liquid path="assets/img/projects/spider-robot/protractor-check-2019-12.webp" alt="Three photos of an AX-12A servo horn against a protractor at goal positions 0x0300, 0x0200 and 0x0100, with the instruction-packet code and the angle arithmetic under each" zoomable=true %}
+    {% include figure.liquid path="assets/img/projects/spider-robot/protractor-check-2019-12.webp" width="1800" height="642" alt="Three photos of an AX-12A servo horn against a protractor at goal positions 0x0300, 0x0200 and 0x0100, with the instruction-packet code and the angle arithmetic under each" zoomable=true %}
     <figcaption class="prj-caption">Goals 0x0300, 0x0200 and 0x0100 against a protractor: 225°, the 150° center and 75° (Dec.&nbsp;2019). Slides are in Korean; click to&nbsp;zoom.</figcaption>
   </figure>
 </div>
 
 <div class="prj-media prj-media-2">
   <figure>
-    {% include figure.liquid path="assets/img/projects/spider-robot/half-duplex-adapter-2019-12.webp" alt="Hand-soldered half-duplex adapter on an SOIC breakout board, front and back: buffer IC, 10 kilohm pull-up resistor, three-pin servo connector and point-to-point wiring" zoomable=true %}
+    {% include figure.liquid path="assets/img/projects/spider-robot/half-duplex-adapter-2019-12.webp" width="555" height="620" alt="Hand-soldered half-duplex adapter on an SOIC breakout board, front and back: buffer IC, 10 kilohm pull-up resistor, three-pin servo connector and point-to-point wiring" zoomable=true %}
     <figcaption class="prj-caption">The <span class="nobr">half-duplex</span> adapter I soldered (Dec.&nbsp;2019), front and back: buffer IC, 10&nbsp;kΩ <span class="nobr">pull-up</span>, servo&nbsp;connector.</figcaption>
   </figure>
   <figure>
-    {% include figure.liquid path="assets/img/projects/spider-robot/status-packets-scope-2020-01.webp" alt="Seminar slide: oscilloscope captures of an instruction packet and a status packet, and a serial log of status packets with error byte 00" zoomable=true %}
+    {% include figure.liquid path="assets/img/projects/spider-robot/status-packets-scope-2020-01.webp" width="1258" height="1301" alt="Seminar slide: oscilloscope captures of an instruction packet and a status packet, and a serial log of status packets with error byte 00" zoomable=true %}
     <figcaption class="prj-caption">Instruction and status packets on the scope, and the first logged replies, error byte 0x00. The full raw log holds 318 status packets with 0 checksum failures (Jan.&nbsp;2020).</figcaption>
   </figure>
 </div>
@@ -103,26 +106,26 @@ From Dec.&nbsp;2019 to Mar.&nbsp;2020, as an undergraduate researcher at IHLAB (
 
 <div class="prj-media">
   <figure>
-    {% include figure.liquid path="assets/img/projects/spider-robot/clock-fault-before-after-2020-01.webp" alt="Two oscilloscope screenshots: edges 150 microseconds apart on 23 January 2020, and a square wave with 10.0 microsecond steps on 29 January 2020" zoomable=true %}
+    {% include figure.liquid path="assets/img/projects/spider-robot/clock-fault-before-after-2020-01.webp" width="1610" height="480" alt="Two oscilloscope screenshots: edges 150 microseconds apart on 23 January 2020, and a square wave with 10.0 microsecond steps on 29 January 2020" zoomable=true %}
     <figcaption class="prj-caption">The slow clock on the scope: <code>delay_us(10)</code> took 150&nbsp;µs on 23&nbsp;Jan.&nbsp;2020 (left) and 10.0&nbsp;µs on 29&nbsp;Jan., after the MCU was replaced&nbsp;(right).</figcaption>
   </figure>
 </div>
 
 <div class="prj-media prj-media-2">
   <figure>
-    {% include figure.liquid path="assets/img/projects/spider-robot/lab-board-populated-2020-01.webp" alt="The lab's green controller PCB populated with an ATmega128 and a MAX485, with a perfboard buck-converter daughterboard and a red 14 V lead" zoomable=true %}
+    {% include figure.liquid path="assets/img/projects/spider-robot/lab-board-populated-2020-01.webp" width="960" height="622" alt="The lab's green controller PCB populated with an ATmega128 and a MAX485, with a perfboard buck-converter daughterboard and a red 14 V lead" zoomable=true %}
     <figcaption class="prj-caption">The lab’s controller PCB as I populated it (Jan.&nbsp;2020), with my buck daughterboard and the red 14&nbsp;V lead. The board design is the lab’s, not&nbsp;mine.</figcaption>
   </figure>
   <figure>
-    {% include figure.liquid path="assets/img/projects/spider-robot/status-reply-collision-2020-02.webp" alt="Seminar slide: oscilloscope photo of a command followed by a servo's status reply, the 100 microsecond delay in the code, and Status Return Level changed from 2 to 1" zoomable=true %}
+    {% include figure.liquid path="assets/img/projects/spider-robot/status-reply-collision-2020-02.webp" width="1800" height="1012" alt="Seminar slide: oscilloscope photo of a command followed by a servo's status reply, the 100 microsecond delay in the code, and Status Return Level changed from 2 to 1" zoomable=true %}
     <figcaption class="prj-caption">Each write draws a status reply (about 700&nbsp;µs later, by the slide’s note), but the next command left after 100&nbsp;µs. Status Return Level&nbsp;2&nbsp;→&nbsp;1 fixed&nbsp;it.</figcaption>
   </figure>
   <figure>
-    {% include figure.liquid path="assets/img/projects/spider-robot/rs485-transmit-fix-2020-02.webp" alt="Seminar slide: oscilloscope captures of RS-485 packets with their ends marked, and the transmit code before and after moving the driver-enable release" zoomable=true %}
+    {% include figure.liquid path="assets/img/projects/spider-robot/rs485-transmit-fix-2020-02.webp" width="1800" height="1012" alt="Seminar slide: oscilloscope captures of RS-485 packets with their ends marked, and the transmit code before and after moving the driver-enable release" zoomable=true %}
     <figcaption class="prj-caption"><span class="nobr">RS-485</span> transmit: the driver enable was released before the last byte had left (marked on the capture of 13&nbsp;Feb.&nbsp;2020). The fix releases it 200&nbsp;µs&nbsp;later.</figcaption>
   </figure>
   <figure>
-    {% include figure.liquid path="assets/img/projects/spider-robot/rs485-receive-fix-2020-02.webp" alt="Seminar slide: RS-485 receive line before and after a pull-up resistor, with random angle readings before and readings that follow the command after" zoomable=true %}
+    {% include figure.liquid path="assets/img/projects/spider-robot/rs485-receive-fix-2020-02.webp" width="1800" height="1012" alt="Seminar slide: RS-485 receive line before and after a pull-up resistor, with random angle readings before and readings that follow the command after" zoomable=true %}
     <figcaption class="prj-caption"><span class="nobr">RS-485</span> receive, before and after the <span class="nobr">pull-up</span>: random angles (251.207°, 15.631°, 31.386°), then readings that follow the command (13.425°&nbsp;↔&nbsp;60.748°).</figcaption>
   </figure>
 </div>
@@ -136,18 +139,18 @@ From Dec.&nbsp;2019 to Mar.&nbsp;2020, as an undergraduate researcher at IHLAB (
 
 <div class="prj-media prj-media-2">
   <figure>
-    {% include figure.liquid path="assets/img/projects/spider-robot/foot-trace-before-2020-02.webp" alt="Seminar slide: leg motions traced on paper with distances and a protractor, and tables of computed versus measured values" zoomable=true %}
+    {% include figure.liquid path="assets/img/projects/spider-robot/foot-trace-before-2020-02.webp" width="1800" height="1012" alt="Seminar slide: leg motions traced on paper with distances and a protractor, and tables of computed versus measured values" zoomable=true %}
     <figcaption class="prj-caption">Paper traces on 18&nbsp;Feb.&nbsp;2020: reach within <span class="nobr">2–5&nbsp;mm</span> and the hip within 2°, but the lateral distance meant to stay at 150&nbsp;mm read 145 and 125&nbsp;mm.</figcaption>
   </figure>
   <figure>
-    {% include figure.liquid path="assets/img/projects/spider-robot/foot-trace-after-2020-03.webp" alt="Seminar slide: foot paths re-traced on paper after the redesign, marked 179, 178.5, 234 and 123 millimeters and 29.7 degrees next to the target constants" zoomable=true %}
+    {% include figure.liquid path="assets/img/projects/spider-robot/foot-trace-after-2020-03.webp" width="1800" height="1012" alt="Seminar slide: foot paths re-traced on paper after the redesign, marked 179, 178.5, 234 and 123 millimeters and 29.7 degrees next to the target constants" zoomable=true %}
     <figcaption class="prj-caption"><span class="nobr">Re-traced</span> on 5&nbsp;Mar.&nbsp;2020, after the switch to Cartesian interpolation: 179 and 178.5&nbsp;mm against 180, 29.7° against 30°, 234 and 123&nbsp;mm against 235 and&nbsp;125.</figcaption>
   </figure>
 </div>
 
 <div class="prj-media">
   <figure>
-    {% include figure.liquid path="assets/img/projects/spider-robot/kinematics-log-jump-and-fix-2020-02.webp" alt="Logged foot coordinates and two charts: x and y jumping as the raised leg swings forward, and after the fix, clean trapezoids for one leg's four motions" zoomable=true %}
+    {% include figure.liquid path="assets/img/projects/spider-robot/kinematics-log-jump-and-fix-2020-02.webp" width="1798" height="438" alt="Logged foot coordinates and two charts: x and y jumping as the raised leg swings forward, and after the fix, clean trapezoids for one leg's four motions" zoomable=true %}
     <figcaption class="prj-caption">Left: the logged coordinates jump as the raised leg starts its forward swing. Right: after the conversion fix, one leg’s four motions trace clean trapezoids (25&nbsp;Feb.&nbsp;2020).</figcaption>
   </figure>
 </div>
@@ -171,7 +174,7 @@ The faults I tracked down in these twelve weeks, and how I found&nbsp;them.
 {% capture log_summary %}All {{ sessions.size }} seminars, <span class="nobr">Dec.&nbsp;2019 – Mar.&nbsp;2020</span>{% endcapture %}
 {% include prj_log.liquid sessions=sessions summary=log_summary %}
 
-<div class="prj-ko" lang="ko">
+<div class="prj-ko" id="ko" lang="ko">
 <p><strong>한국어 요약</strong></p>
 <p>IHLAB 학부연구생으로 2019년&nbsp;12월부터 2020년&nbsp;3월까지 진행한 겨울방학 프로젝트입니다. ATmega128에서 다이나믹셀 패킷과 체크섬을 한 바이트씩 직접 짜고, 3축 로봇팔과 다리의 기구학을 풀었습니다. 12월 계획의 첫 목표는 다리 4개짜리 거미로봇이었고, 3월에는 다리 3개와 캐스터로 기어가며 방향을 트는 로봇을 개루프로 구동했습니다. 다리와 흡착 발, 초록색 제어 PCB는 연구실 장비이고, 펌웨어와 기구학 계산, 반이중 어댑터, <span class="nobr">RS-485</span> 통신 수정, 만능기판 제어기는 제&nbsp;작업입니다.</p>
 <p>결과는 각도기와 자, 오실로스코프로 직접 재어 확인했습니다. 15배 느린 클럭은 MCU 교체로, 다리 오작동은 상태 패킷 충돌을 찾아 반환 레벨 변경으로, 엉뚱한 각도값은 풀업 저항과 종단 저항을 달아 고쳤습니다. 관절각을 나눠 움직일 때 25&nbsp;mm까지 벌어지던 발 위치 오차는 직교좌표 보간 뒤 <span class="nobr">1–2&nbsp;mm</span> 이내로 줄었고, 마지막 구동이 현재 각도를 읽지 못한 개루프였다는 점도 그대로&nbsp;기록했습니다.</p>

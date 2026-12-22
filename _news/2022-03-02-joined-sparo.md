@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Joined [SPARO Lab](https://sparolab.github.io/) at Inha University as an integrated M.S.–Ph.D. student.
+Joined [SPARO Lab](https://sparolab.github.io/) at Inha University as an integrated <span class="nobr">M.S.–Ph.D.</span> student.

@@ -4,10 +4,13 @@ title: ATmega128 from the Registers Up
 description: "ATmega128 at register level: timer math checked on the scope, a keypad bug traced over four seminars, Aug. –⁠ Dec. 2019"
 img: assets/img/projects/atmega128/thumb.webp
 importance: 4
+category: undergraduate
 ---
 
 <!-- Session data: _data/ihlab_seminars.yml, project 'atmega' (the 2019 microprocessor decks plus the two Dec. 2019 decks of the DYNAMIXEL archive). Styles: "Project pages" in _sass/_custom.scss. -->
 {%- assign sessions = site.data.ihlab_seminars | where: 'project', 'atmega' -%}
+
+<p class="prj-kolink"><a href="#ko" lang="ko">한국어 요약</a></p>
 
 From August to December 2019, as an undergraduate researcher at IHLAB (Tech University of Korea), I learned the ATmega128 microcontroller from the registers up, one peripheral at a time, and presented each step at the lab seminar.
 On the lab’s training kit I programmed GPIO, external interrupts, Timer2 in all four of its modes, a character LCD with custom characters, and USART serial, working the numbers out first and then checking them on the oscilloscope or a PC terminal.
@@ -55,19 +58,19 @@ The series ended with the choice of a DYNAMIXEL robot arm as the winter project,
 
 <div class="prj-media prj-media-2">
   <figure>
-    {% include figure.liquid path="assets/img/projects/atmega128/timer-normal.webp" alt="Handwritten derivation of the Timer2 normal-mode constants beside an oscilloscope photo of a square wave whose cursors are 1.00 s apart" zoomable=true %}
+    {% include figure.liquid path="assets/img/projects/atmega128/timer-normal.webp" width="1800" height="900" alt="Handwritten derivation of the Timer2 normal-mode constants beside an oscilloscope photo of a square wave whose cursors are 1.00 s apart" zoomable=true %}
     <figcaption class="prj-caption">Normal mode, 7&nbsp;Nov&nbsp;2019: 0.5425&nbsp;µs per tick, 7200 overflows per second, a toggle every 3600, and Δ1.00&nbsp;s on the scope. Notes and slides are in Korean; click to&nbsp;zoom.</figcaption>
   </figure>
   <figure>
-    {% include figure.liquid path="assets/img/projects/atmega128/timer-ctc.webp" alt="Handwritten derivation for Timer2 in CTC mode, OCR2 = 72 and 100 matches, beside the oscilloscope capture" zoomable=true %}
+    {% include figure.liquid path="assets/img/projects/atmega128/timer-ctc.webp" width="1800" height="900" alt="Handwritten derivation for Timer2 in CTC mode, OCR2 = 72 and 100 matches, beside the oscilloscope capture" zoomable=true %}
     <figcaption class="prj-caption">CTC mode: 69.44&nbsp;µs per tick at /1024, OCR2&nbsp;=&nbsp;72 and 100 matches. The cursors read Δ1.00&nbsp;s; with 73 ticks per match, the code as written gives 1.014&nbsp;s.</figcaption>
   </figure>
   <figure>
-    {% include figure.liquid path="assets/img/projects/atmega128/timer-fast-pwm.webp" alt="Handwritten duty-cycle derivation for fast PWM, 6000 of 7200 or about 83 percent, beside the oscilloscope capture" zoomable=true %}
+    {% include figure.liquid path="assets/img/projects/atmega128/timer-fast-pwm.webp" width="1800" height="900" alt="Handwritten duty-cycle derivation for fast PWM, 6000 of 7200 or about 83 percent, beside the oscilloscope capture" zoomable=true %}
     <figcaption class="prj-caption">Fast PWM: 7200 periods per second, split at 6000 for a duty cycle of <span class="nobr">5/6 ≈ 83%</span>. The cursors read Δ1.00&nbsp;s.</figcaption>
   </figure>
   <figure>
-    {% include figure.liquid path="assets/img/projects/atmega128/pc-pwm-ocr2.webp" alt="Code that rewrites OCR2 in the Timer2 overflow interrupt, beside a scope photo whose frequency readout shows 3.61407 kHz" zoomable=true %}
+    {% include figure.liquid path="assets/img/projects/atmega128/pc-pwm-ocr2.webp" width="1476" height="720" alt="Code that rewrites OCR2 in the Timer2 overflow interrupt, beside a scope photo whose frequency readout shows 3.61407 kHz" zoomable=true %}
     <figcaption class="prj-caption"><span class="nobr">Phase-correct</span> PWM with OCR2 rewritten in the overflow interrupt, 22&nbsp;Nov&nbsp;2019. The readout shows 3.61407&nbsp;kHz; <span class="nobr">14.7456&nbsp;MHz ÷ (8 × 510)</span> gives 3614.12&nbsp;Hz.</figcaption>
   </figure>
 </div>
@@ -80,19 +83,19 @@ The series ended with the choice of a DYNAMIXEL robot arm as the winter project,
 
 <div class="prj-media prj-media-2">
   <figure>
-    <video src="{{ '/assets/video/projects/atmega128/keypad-before.mp4' | relative_url }}" poster="{{ '/assets/img/projects/atmega128/keypad-before-poster.webp' | relative_url }}" autoplay loop muted playsinline controls preload="metadata"></video>
+    <video src="{{ '/assets/video/projects/atmega128/keypad-before.mp4' | relative_url }}" poster="{{ '/assets/img/projects/atmega128/keypad-before-poster.webp' | relative_url }}" data-autoplay loop muted playsinline controls preload="none"></video>
     <figcaption class="prj-caption">7&nbsp;Nov&nbsp;2019: one press fills all four digits (2222, 3333,&nbsp;1111).</figcaption>
   </figure>
   <figure>
-    <video src="{{ '/assets/video/projects/atmega128/keypad-after.mp4' | relative_url }}" poster="{{ '/assets/img/projects/atmega128/keypad-after-poster.webp' | relative_url }}" autoplay loop muted playsinline controls preload="metadata"></video>
+    <video src="{{ '/assets/video/projects/atmega128/keypad-after.mp4' | relative_url }}" poster="{{ '/assets/img/projects/atmega128/keypad-after-poster.webp' | relative_url }}" data-autoplay loop muted playsinline controls preload="none"></video>
     <figcaption class="prj-caption">14&nbsp;Nov: one digit per press, shifting left: 2512&nbsp;→&nbsp;5123&nbsp;→&nbsp;1234&nbsp;→&nbsp;2345.</figcaption>
   </figure>
   <figure>
-    <video src="{{ '/assets/video/projects/atmega128/int0-leds.mp4' | relative_url }}" poster="{{ '/assets/img/projects/atmega128/int0-leds-poster.webp' | relative_url }}" autoplay loop muted playsinline controls preload="metadata"></video>
+    <video src="{{ '/assets/video/projects/atmega128/int0-leds.mp4' | relative_url }}" poster="{{ '/assets/img/projects/atmega128/int0-leds-poster.webp' | relative_url }}" data-autoplay loop muted playsinline controls preload="none"></video>
     <figcaption class="prj-caption">Oct.&nbsp;2019: INT0 on a falling edge toggles all eight LEDs at each&nbsp;press.</figcaption>
   </figure>
   <figure>
-    {% include figure.liquid path="assets/img/projects/atmega128/switch-bounce.webp" alt="Oscilloscope photo dated 24 Dec 2019: a switch edge with two short spikes before the signal settles" zoomable=true %}
+    {% include figure.liquid path="assets/img/projects/atmega128/switch-bounce.webp" width="960" height="720" alt="Oscilloscope photo dated 24 Dec 2019: a switch edge with two short spikes before the signal settles" zoomable=true %}
     <figcaption class="prj-caption">24&nbsp;Dec&nbsp;2019, interrupt drill: a switch edge at 20&nbsp;ms per division, with two spikes before the level&nbsp;settles.</figcaption>
   </figure>
 </div>
@@ -104,17 +107,17 @@ The series ended with the choice of a DYNAMIXEL robot arm as the winter project,
 
 <div class="prj-media">
   <figure>
-    {% include figure.liquid path="assets/img/projects/atmega128/lcd-glyphs.webp" alt="Three 10-by-8 pixel grids that draw the Hangul syllables of the author's name, with the six 8-byte arrays below them" zoomable=true %}
+    {% include figure.liquid path="assets/img/projects/atmega128/lcd-glyphs.webp" width="1096" height="521" alt="Three 10-by-8 pixel grids that draw the Hangul syllables of the author's name, with the six 8-byte arrays below them" zoomable=true %}
     <figcaption class="prj-caption">The three syllables of my name on <span class="nobr">5 × 8</span> grids, two characters each, and the 48 bytes I typed from them (14&nbsp;Nov&nbsp;2019).</figcaption>
   </figure>
 </div>
 <div class="prj-media prj-media-2">
   <figure>
-    {% include figure.liquid path="assets/img/projects/atmega128/lcd-blank-nov14.webp" alt="The training kit with its 16-by-2 character LCD lit but blank" zoomable=true %}
+    {% include figure.liquid path="assets/img/projects/atmega128/lcd-blank-nov14.webp" width="720" height="540" alt="The training kit with its 16-by-2 character LCD lit but blank" zoomable=true %}
     <figcaption class="prj-caption">14&nbsp;Nov: glyphs in CGRAM, nothing in DDRAM, and the screen stays&nbsp;blank.</figcaption>
   </figure>
   <figure>
-    {% include figure.liquid path="assets/img/projects/atmega128/lcd-name-nov21.webp" alt="The character LCD showing the author's name in six custom glyphs" zoomable=true %}
+    {% include figure.liquid path="assets/img/projects/atmega128/lcd-name-nov21.webp" width="720" height="540" alt="The character LCD showing the author's name in six custom glyphs" zoomable=true %}
     <figcaption class="prj-caption">21&nbsp;Nov: after six DDRAM writes, the LCD shows 양건모. It matches the bytes cell for cell, including one slip: two rows of the first glyph were typed as 0x0d where the drawing has&nbsp;0x0e.</figcaption>
   </figure>
 </div>
@@ -127,11 +130,11 @@ The series ended with the choice of a DYNAMIXEL robot arm as the winter project,
 
 <div class="prj-media prj-media-2">
   <figure>
-    {% include figure.liquid path="assets/img/projects/atmega128/kit-oscillator-reset.webp" alt="Slide crop with notes on the crystal oscillator and reset circuits, the datasheet's crystal connection figure and capacitor table with 12 to 22 pF boxed, a reset truth table and a reference reset circuit" zoomable=true %}
+    {% include figure.liquid path="assets/img/projects/atmega128/kit-oscillator-reset.webp" width="1800" height="800" alt="Slide crop with notes on the crystal oscillator and reset circuits, the datasheet's crystal connection figure and capacitor table with 12 to 22 pF boxed, a reset truth table and a reference reset circuit" zoomable=true %}
     <figcaption class="prj-caption">From my study of the kit’s schematic, 19&nbsp;Sep&nbsp;2019: notes on the oscillator and reset circuits, beside the datasheet’s crystal figure with its <span class="nobr">12–22&nbsp;pF</span> capacitor range boxed, and a reference reset&nbsp;circuit.</figcaption>
   </figure>
   <figure>
-    {% include figure.liquid path="assets/img/projects/atmega128/rs232-correction.webp" alt="RS-232 level table above a textbook timing figure in which the label at plus 10 volts is corrected from mark to space" zoomable=true %}
+    {% include figure.liquid path="assets/img/projects/atmega128/rs232-correction.webp" width="1381" height="1140" alt="RS-232 level table above a textbook timing figure in which the label at plus 10 volts is corrected from mark to space" zoomable=true %}
     <figcaption class="prj-caption">21&nbsp;Nov: my <span class="nobr">RS-232</span> level table above a textbook figure I corrected. At +10&nbsp;V the line is a space (logic 0), not a&nbsp;mark.</figcaption>
   </figure>
 </div>
@@ -153,10 +156,10 @@ Faults from these five months, and how each one was found.
 {% capture log_summary %}All {{ sessions.size }} seminars, <span class="nobr">Aug. – Dec.&nbsp;2019</span>{% endcapture %}
 {% include prj_log.liquid sessions=sessions summary=log_summary %}
 
-<div class="prj-ko" lang="ko">
+<div class="prj-ko" id="ko" lang="ko">
 <p><strong>한국어 요약</strong></p>
-<p>2019년 8월부터 12월까지 한국공학대학교 IHLAB 학부연구생으로 ATmega128을 레지스터 수준에서 주변장치 하나씩 익히고, 단계마다 랩 세미나에서 발표했습니다. 타이머 상수는 14.7456&nbsp;MHz 클럭에서 손으로 계산한 뒤 오실로스코프로 확인했고(일반·CTC·고속 PWM 모드 모두 커서 간격 1.00초), 위상 정정 PWM 출력은 3.61407&nbsp;kHz로, 클럭에서 예상되는 3614.12&nbsp;Hz와 일치했습니다. 다만 CTC 설정은 한 카운트가 어긋나 있어서, 슬라이드의 코드대로라면 주기가 1.014초라는 점도 함께&nbsp;적었습니다.</p>
-<p>키패드 버그는 네 번의 세미나에 걸쳐 다뤘습니다. 구동 레벨과 키 인덱스를 바로잡았고, 누르고 있는 키가 반복 입력되는 문제는 처음엔 0.25초 지연으로, 다음 주에는 엣지 검출로 해결했습니다. 제 이름은 5×8 글리프 6개(48바이트)로 직접 그려 LCD에 띄웠습니다. 지난 발표에서 받은 질문에는 FEEDBACK 슬라이드 37장으로 답했고, 교재의 <span class="nobr">RS-232</span> 그림 오류도 바로잡았습니다. 학기 말에는 다이나믹셀 로봇팔을 겨울방학 프로젝트로&nbsp;정했습니다.</p>
+<p>2019년 8월부터 12월까지 한국공학대학교 IHLAB 학부연구생으로 ATmega128을 레지스터 수준에서 주변장치 하나씩 익히고, 단계마다 랩 세미나에서 발표했습니다. 타이머 상수는 14.7456&nbsp;MHz 클럭에서 손으로 계산한 뒤 오실로스코프로 확인했고&#8288;(<span class="nobr">일반·CTC·고속</span> PWM 모드 모두 커서 간격 1.00초), 위상 정정 PWM 출력은 3.61407&nbsp;kHz로, 클럭에서 예상되는 3614.12&nbsp;Hz와 일치했습니다. 다만 CTC 설정은 한 카운트가 어긋나 있어서, 슬라이드의 코드대로라면 주기가 1.014초라는 점도 함께&nbsp;적었습니다.</p>
+<p>키패드 버그는 네 번의 세미나에 걸쳐 다뤘습니다. 구동 레벨과 키 인덱스를 바로잡았고, 누르고 있는 키가 반복 입력되는 문제는 처음엔 0.25초 지연으로, 다음 주에는 엣지 검출로 해결했습니다. 제 이름은 5×8 글리프 6개&#8288;(48바이트)&#8288;로 직접 그려 LCD에 띄웠습니다. 지난 발표에서 받은 질문에는 FEEDBACK 슬라이드 37장으로 답했고, 교재의 <span class="nobr">RS-232</span> 그림 오류도 바로잡았습니다. 학기 말에는 다이나믹셀 로봇팔을 겨울방학 프로젝트로&nbsp;정했습니다.</p>
 </div>
 
 {% include prj_more.liquid %}

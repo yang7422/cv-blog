@@ -4,11 +4,14 @@ title: Synchronized Twin Linear Rails
 description: "Two belt rails, two ATmega128s: PID position control, a GPIO handshake, homing and fault recovery, Aug. 2020 –⁠ Feb. 2021"
 img: assets/img/projects/linear-rail-sync/thumb.webp
 importance: 3
+category: undergraduate
 ---
 
 <!-- Session data: _data/ihlab_seminars.yml, entries with project 'rails'. Styles: "Project pages" in _sass/_custom.scss. Every number on this page is sourced in claims.tsv of the page build (deck :: slide, image or video + time). -->
 
 {%- assign sessions = site.data.ihlab_seminars | where: 'project', 'rails' -%}
+
+<p class="prj-kolink"><a href="#ko" lang="ko">한국어 요약</a></p>
 
 From Aug.&nbsp;2020 to Feb.&nbsp;2021, as an undergraduate researcher at IHLAB (Tech University of Korea), I developed the control for two <span class="nobr">belt-driven</span> linear rails that had to move together. Each rail has its own DC gearmotor with an encoder and its own ATmega128, and the motors run on bought <span class="nobr">H-bridge</span> drivers, so the two controllers have to coordinate over the wires between them. I tuned PID position control on one rail first, then took the pair through seven steps, from a scheme that did not synchronize to homing and fault recovery. Each step below is taken from a dated progress report of that period.
 
@@ -56,16 +59,16 @@ From Aug.&nbsp;2020 to Feb.&nbsp;2021, as an undergraduate researcher at IHLAB (
 
 <div class="prj-media">
   <figure>
-    {% include figure.liquid path="assets/img/projects/linear-rail-sync/pid-ki-sweep.webp" alt="Two charts of rail position, error, target and PWM command against time for Kp 7 and Kd 0.7: with Ki 1 the position settles above 100 mm, with Ki 0.1 it settles at 99.794 mm" zoomable=true %}
+    {% include figure.liquid path="assets/img/projects/linear-rail-sync/pid-ki-sweep.webp" width="1800" height="915" alt="Two charts of rail position, error, target and PWM command against time for Kp 7 and Kd 0.7: with Ki 1 the position settles above 100 mm, with Ki 0.1 it settles at 99.794 mm" zoomable=true %}
     <figcaption class="prj-caption">One rail, Kp&nbsp;7 and Kd&nbsp;0.7: with Ki&nbsp;1 the position (blue) settles above the 100&nbsp;mm target, with Ki&nbsp;0.1 at 99.794&nbsp;mm. Slides are in Korean; click to&nbsp;zoom.</figcaption>
   </figure>
   <figure>
-    {% include figure.liquid path="assets/img/projects/linear-rail-sync/pwm-capacitor.webp" alt="Two oscilloscope photos of the same PWM signal: clean square edges with the capacitor connected, jittery, smeared rising edges without it" zoomable=true %}
+    {% include figure.liquid path="assets/img/projects/linear-rail-sync/pwm-capacitor.webp" width="1584" height="520" alt="Two oscilloscope photos of the same PWM signal: clean square edges with the capacitor connected, jittery, smeared rising edges without it" zoomable=true %}
     <figcaption class="prj-caption">The same 60% PWM (OCR0&nbsp;153) to a bench gearmotor, with the capacitor connected (left) and without it (right), 21&nbsp;Sep.&nbsp;2020.</figcaption>
   </figure>
 </div>
 
-## 2&nbsp;· Two rails: <span class="nobr">from streaming to a hardware handshake</span>
+## 2&nbsp;· Two rails: from streaming to a hardware&nbsp;handshake
 
 <p class="prj-caption"><span class="nobr">Nov.&nbsp;2020 – Jan.&nbsp;2021</span>&nbsp;· <span class="nobr">steps 1–5</span>&nbsp;· one ATmega128 per rail, 24&nbsp;V encoder gearmotors, bought <span class="nobr">H-bridge</span>&nbsp;drivers</p>
 
@@ -76,24 +79,24 @@ From Aug.&nbsp;2020 to Feb.&nbsp;2021, as an undergraduate researcher at IHLAB (
 
 <div class="prj-media prj-media-2">
   <figure>
-    {% include figure.liquid path="assets/img/projects/linear-rail-sync/kp-200-vs-30.webp" alt="Two logged charts of position, error, target and PWM command for a 300 mm move in 500 segments: with Kp 200 the PWM command jumps between 0 and its maximum; with Kp 30 it is smooth but the position rises more slowly" zoomable=true %}
+    {% include figure.liquid path="assets/img/projects/linear-rail-sync/kp-200-vs-30.webp" width="1800" height="1767" alt="Two logged charts of position, error, target and PWM command for a 300 mm move in 500 segments: with Kp 200 the PWM command jumps between 0 and its maximum; with Kp 30 it is smooth but the position rises more slowly" zoomable=true %}
     <figcaption class="prj-caption">A 300&nbsp;mm move in 500 segments under the handshake. Kp&nbsp;200 (top): the PWM command (OCR, yellow) jumps between 0 and its maximum throughout the move. Kp&nbsp;30 (bottom): smooth, but&nbsp;slower.</figcaption>
   </figure>
   <figure>
-    {% include figure.liquid path="assets/img/projects/linear-rail-sync/inposition-window.webp" alt="Two logged charts for Kp 15 and a 300 mm move in 10 segments: before the window fix the PWM command dips at every segment, with a tooltip marking an error of 17.418; after it the command stays at maximum and the position rises in a straight line" zoomable=true %}
+    {% include figure.liquid path="assets/img/projects/linear-rail-sync/inposition-window.webp" width="1171" height="1212" alt="Two logged charts for Kp 15 and a 300 mm move in 10 segments: before the window fix the PWM command dips at every segment, with a tooltip marking an error of 17.418; after it the command stays at maximum and the position rises in a straight line" zoomable=true %}
     <figcaption class="prj-caption">Kp&nbsp;15, 300&nbsp;mm in 10 segments. Top, before the fix: the command (yellow) dips at every segment as the rail slows for the handover; the tooltip marks the 17.418&nbsp;mm error. Bottom, with the 18&nbsp;mm window: the command stays at maximum and the position (blue) climbs in a straight&nbsp;line.</figcaption>
   </figure>
   <figure>
-    <video src="{{ '/assets/video/projects/linear-rail-sync/lockstep-hand-test.mp4' | relative_url }}" poster="{{ '/assets/img/projects/linear-rail-sync/lockstep-hand-test-poster.webp' | relative_url }}" autoplay loop muted playsinline controls preload="metadata"></video>
+    <video src="{{ '/assets/video/projects/linear-rail-sync/lockstep-hand-test.mp4' | relative_url }}" poster="{{ '/assets/img/projects/linear-rail-sync/lockstep-hand-test-poster.webp' | relative_url }}" data-autoplay loop muted playsinline controls preload="none"></video>
     <figcaption class="prj-caption">Nov.&nbsp;2020, UART lockstep: a hand holds one carriage back, and the free one keeps pace with it instead of running&nbsp;ahead.</figcaption>
   </figure>
   <figure>
-    <video src="{{ '/assets/video/projects/linear-rail-sync/cross-stop-test.mp4' | relative_url }}" poster="{{ '/assets/img/projects/linear-rail-sync/cross-stop-test-poster.webp' | relative_url }}" autoplay loop muted playsinline controls preload="metadata"></video>
+    <video src="{{ '/assets/video/projects/linear-rail-sync/cross-stop-test.mp4' | relative_url }}" poster="{{ '/assets/img/projects/linear-rail-sync/cross-stop-test-poster.webp' | relative_url }}" data-autoplay loop muted playsinline controls preload="none"></video>
     <figcaption class="prj-caption">Jan.&nbsp;2021, <span class="nobr">cross-stop</span> test: a hand holds one carriage back, and both rails&nbsp;stop.</figcaption>
   </figure>
 </div>
 
-## 3&nbsp;· Speed in m/s, <span class="nobr">PWM under the driver's limit</span>
+## 3&nbsp;· Speed in m/s, PWM under the driver's&nbsp;limit
 
 <p class="prj-caption">Jan.&nbsp;2021&nbsp;· step&nbsp;6&nbsp;· speed calibration, oscilloscope, Timer0 fast&nbsp;PWM</p>
 
@@ -102,22 +105,22 @@ From Aug.&nbsp;2020 to Feb.&nbsp;2021, as an undergraduate researcher at IHLAB (
 
 <div class="prj-media">
   <figure>
-    {% include figure.liquid path="assets/img/projects/linear-rail-sync/speed-plateau.webp" alt="Chart of one rail's estimated speed against log sample: a ramp up, a plateau near 0.19 to 0.20 m/s and a ramp down" zoomable=true %}
+    {% include figure.liquid path="assets/img/projects/linear-rail-sync/speed-plateau.webp" width="1791" height="794" alt="Chart of one rail's estimated speed against log sample: a ramp up, a plateau near 0.19 to 0.20 m/s and a ramp down" zoomable=true %}
     <figcaption class="prj-caption">Speed of one rail, estimated every 10&nbsp;ms during a move (m/s against log sample): a ramp up, a plateau near <span class="nobr">0.19–0.20&nbsp;m/s</span>, a ramp down. A stall check must not fire on either&nbsp;ramp.</figcaption>
   </figure>
   <figure>
-    {% include figure.liquid path="assets/img/projects/linear-rail-sync/duty-speed-table.webp" alt="Table of 16 PWM settings with measured speed and duty, next to a chart of speed against duty with a fitted straight line" zoomable=true %}
+    {% include figure.liquid path="assets/img/projects/linear-rail-sync/duty-speed-table.webp" width="1800" height="773" alt="Table of 16 PWM settings with measured speed and duty, next to a chart of speed against duty with a fitted straight line" zoomable=true %}
     <figcaption class="prj-caption">Measured speed at 16 PWM settings (<span class="nobr">OCR&nbsp;10–160</span>, duty <span class="nobr">3.91–62.74%</span>) and the fitted line that turns position error into a speed&nbsp;command.</figcaption>
   </figure>
 </div>
 
 <div class="prj-media prj-media-2">
   <figure>
-    {% include figure.liquid path="assets/img/projects/linear-rail-sync/pwm-28-90khz.webp" alt="Oscilloscope screen: phase-correct PWM pulses, frequency readout 28.90 kHz, cursor duty 3.46 percent" zoomable=true %}
+    {% include figure.liquid path="assets/img/projects/linear-rail-sync/pwm-28-90khz.webp" width="780" height="475" alt="Oscilloscope screen: phase-correct PWM pulses, frequency readout 28.90 kHz, cursor duty 3.46 percent" zoomable=true %}
     <figcaption class="prj-caption">The existing <span class="nobr">phase-correct</span> PWM at OCR&nbsp;10: the counter reads 28.90&nbsp;kHz, over the 20&nbsp;kHz limit; the cursors read 3.46% duty against 3.91%&nbsp;nominal.</figcaption>
   </figure>
   <figure>
-    {% include figure.liquid path="assets/img/projects/linear-rail-sync/pwm-18-07khz.webp" alt="Oscilloscope screen: fast PWM pulses, frequency readout 18.07 kHz, cursor duty 13.4 percent" zoomable=true %}
+    {% include figure.liquid path="assets/img/projects/linear-rail-sync/pwm-18-07khz.webp" width="907" height="535" alt="Oscilloscope screen: fast PWM pulses, frequency readout 18.07 kHz, cursor duty 13.4 percent" zoomable=true %}
     <figcaption class="prj-caption">The new fast PWM, counter reloaded to 155, at OCR&nbsp;165: the counter reads 18.07&nbsp;kHz, under the limit; the cursors read 13.4%&nbsp;duty.</figcaption>
   </figure>
 </div>
@@ -133,11 +136,11 @@ From Aug.&nbsp;2020 to Feb.&nbsp;2021, as an undergraduate researcher at IHLAB (
 
 <div class="prj-media prj-media-2">
   <figure>
-    <video src="{{ '/assets/video/projects/linear-rail-sync/final-sync-moves.mp4' | relative_url }}" poster="{{ '/assets/img/projects/linear-rail-sync/final-sync-moves-poster.webp' | relative_url }}" autoplay loop muted playsinline controls preload="metadata"></video>
+    <video src="{{ '/assets/video/projects/linear-rail-sync/final-sync-moves.mp4' | relative_url }}" poster="{{ '/assets/img/projects/linear-rail-sync/final-sync-moves-poster.webp' | relative_url }}" data-autoplay loop muted playsinline controls preload="none"></video>
     <figcaption class="prj-caption">Final run, Feb.&nbsp;2021: both carriages leave the motor end together and make several moves side by&nbsp;side.</figcaption>
   </figure>
   <figure>
-    <video src="{{ '/assets/video/projects/linear-rail-sync/final-fault-recovery.mp4' | relative_url }}" poster="{{ '/assets/img/projects/linear-rail-sync/final-fault-recovery-poster.webp' | relative_url }}" autoplay loop muted playsinline controls preload="metadata"></video>
+    <video src="{{ '/assets/video/projects/linear-rail-sync/final-fault-recovery.mp4' | relative_url }}" poster="{{ '/assets/img/projects/linear-rail-sync/final-fault-recovery-poster.webp' | relative_url }}" data-autoplay loop muted playsinline controls preload="none"></video>
     <figcaption class="prj-caption">After one carriage was held by hand (cut from the clip), both rails stopped, ran back to the motor end and set off on a new move&nbsp;together.</figcaption>
   </figure>
 </div>
@@ -160,10 +163,10 @@ Faults I tracked down on this project, and how I found them.
 {% capture log_summary %}All {{ sessions.size }} progress reports, <span class="nobr">Aug.&nbsp;2020 – Feb.&nbsp;2021</span>{% endcapture %}
 {% include prj_log.liquid sessions=sessions summary=log_summary %}
 
-<div class="prj-ko" lang="ko">
+<div class="prj-ko" id="ko" lang="ko">
 <p><strong>한국어 요약</strong></p>
-<p>2020년 8월부터 2021년 2월까지 IHLAB 학부연구생으로서 벨트 구동 리니어 레일 두 개가 함께 움직이도록 제어를 개발했습니다. 레일마다 엔코더가 달린 DC 기어모터와 ATmega128을 따로 두었고, 모터는 시판 <span class="nobr">H-브리지</span> 드라이버로 구동했습니다. 먼저 레일 하나의 PID 위치제어로 100&nbsp;mm 목표에 99.794&nbsp;mm까지 맞췄고, 이어서 위치 스트리밍(동기화 실패), 구간 궤적, UART 락스텝, GPIO 핸드셰이크와 인포지션 허용범위, 속도 저하 정지, 듀티 대비 속도 보정과 PWM 재설정, 리밋 스위치 원점 복귀와 고장 복구까지 일곱 단계를&nbsp;거쳤습니다.</p>
-<p>버벅임은 게인을 낮추는 대신 원인을 찾아 해결했습니다. 로그를 보니 인포지션 허용범위가 17.418&nbsp;mm의 오차를 받아들이지 못해 레일이 구간마다 감속하고 있었고, 허용범위를 구간 길이의 0.6배(18&nbsp;mm)로 넓히자 레일이 끊김 없이 움직였습니다. 새 드라이버의 20&nbsp;kHz 제한에 맞춰 PWM을 28.90&nbsp;kHz에서 18.07&nbsp;kHz로 낮추고 오실로스코프로 확인했습니다. 보고서에는 레일별 위치와 오차만 있어서 두 레일 사이의 동기 정밀도는 수치로 제시하지&nbsp;않습니다.</p>
+<p>2020년 8월부터 2021년 2월까지 IHLAB 학부연구생으로서 벨트 구동 리니어 레일 두 개가 함께 움직이도록 제어를 개발했습니다. 레일마다 엔코더가 달린 DC 기어모터와 ATmega128을 따로 두었고, 모터는 시판 <span class="nobr">H-브리지</span> 드라이버로 구동했습니다. 먼저 레일 하나의 PID 위치제어로 100&nbsp;mm 목표에 99.794&nbsp;mm까지 맞췄고, 이어서 위치 스트리밍&#8288;(동기화 실패), 구간 궤적, UART 락스텝, GPIO 핸드셰이크와 인포지션 허용범위, 속도 저하 정지, 듀티 대비 속도 보정과 PWM 재설정, 리밋 스위치 원점 복귀와 고장 복구까지 일곱 단계를&nbsp;거쳤습니다.</p>
+<p>버벅임은 게인을 낮추는 대신 원인을 찾아 해결했습니다. 로그를 보니 인포지션 허용범위가 17.418&nbsp;mm의 오차를 받아들이지 못해 레일이 구간마다 감속하고 있었고, 허용범위를 구간 길이의 0.6배&#8288;(18&nbsp;mm)&#8288;로 넓히자 레일이 끊김 없이 움직였습니다. 새 드라이버의 20&nbsp;kHz 제한에 맞춰 PWM을 28.90&nbsp;kHz에서 18.07&nbsp;kHz로 낮추고 오실로스코프로 확인했습니다. 보고서에는 레일별 위치와 오차만 있어서 두 레일 사이의 동기 정밀도는 수치로 제시하지&nbsp;않습니다.</p>
 </div>
 
 {% include prj_more.liquid %}

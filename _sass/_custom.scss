@@ -17,8 +17,15 @@ body {
 
 // Keeps a phrase on one line: <span class="nobr">SPARO Lab</span>.
 // Put a normal space between two nobr spans where a line break is fine.
+// al-folio gives every span the body text color, so without "inherit" a phrase inside a link,
+// a badge or a heading came out in a different color (and size) from the words around it.
 .nobr {
   white-space: nowrap;
+}
+
+span.nobr {
+  color: inherit;
+  font-size: inherit;
 }
 
 // Profile photo and caption (about pages) ---------------------------------------
@@ -35,6 +42,14 @@ body {
     p {
       display: block; // one item per line (stock inline-block runs items together on phones)
     }
+  }
+}
+
+// The theme's .profile.float-right has a left margin, which pushed the photo off center on phones
+@media (max-width: 575.98px) {
+  .profile.float-right,
+  .profile.float-left {
+    margin: 0 auto 1rem;
   }
 }
 
@@ -72,11 +87,16 @@ body {
   }
 
   td.font-weight-bold {
-    white-space: nowrap; // the field labels ("Professional Title") stay on one line
+    white-space: nowrap; // the field labels ("Professional Title") stay on one line from 420px
   }
 
   td.font-weight-light a {
     white-space: nowrap; // the website URL must not split at the hyphen in "cv-blog"
+  }
+
+  // Entries with a year badge: the list bullet showed as a stray dot beside the badge
+  .list-group-item:has(.badge) {
+    list-style: none;
   }
 }
 
@@ -91,10 +111,49 @@ body {
   }
 }
 
-// 360px phones: a little smaller still, so the unbroken URL fits without a sideways scroll
+// Phones: let the label wrap ("Professional Title"), so the unbroken URL stays inside its card
+@media (max-width: 419.98px) {
+  .cv td.font-weight-bold {
+    white-space: normal;
+  }
+
+  .cv td.font-weight-light a {
+    font-size: 0.8em;
+  }
+}
+
+// 360px phones: a little smaller still
 @media (max-width: 379.98px) {
   .cv td.font-weight-light a {
     font-size: 0.72em;
+  }
+}
+
+// Publication type badges and section headings ----------------------------------------
+// The theme makes only linked badges white: "Under Review" or "KR Patent" were black on a dark
+// fill. It also draws the section headings on /publications/ in the divider color, which is
+// close to invisible (1.25:1).
+.publications {
+  abbr.badge > div,
+  abbr.badge .nobr {
+    color: #fff;
+  }
+
+  h2.bibliography {
+    color: var(--global-text-color-light);
+
+    .nobr {
+      font-size: inherit; // the theme makes spans in these headings smaller
+    }
+  }
+
+  // The Video button's player: the theme leaves it at the browser's default 300 x 150
+  .abstract iframe,
+  .abstract video {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
   }
 }
 
@@ -128,7 +187,7 @@ body {
 }
 
 .pub-badge-spotlight {
-  color: #b45309;
+  color: #92400e;
   background-color: rgba(180, 83, 9, 0.1);
 }
 
@@ -176,6 +235,18 @@ html[data-theme="dark"] {
   text-wrap-style: balance;
 }
 
+// The wide card (image left, text right): the theme pads card images from above and leaves a
+// margin under figures, which showed as white bars around this one.
+.projects .no-gutters {
+  figure {
+    margin: 0;
+  }
+
+  .card-img {
+    padding-top: 0;
+  }
+}
+
 // Stat tiles: the number leads, the label explains it.
 .prj-stats {
   display: grid;
@@ -206,11 +277,21 @@ html[data-theme="dark"] {
   color: inherit;
 }
 
+// Small gray text on these pages, a step darker than the theme's light gray, which reads at only
+// 3.8:1 on white: 5.5:1 in the light theme and 6.8:1 in the dark one.
+:root {
+  --prj-muted: #696969;
+}
+
+html[data-theme="dark"] {
+  --prj-muted: #a3a3a3;
+}
+
 .prj-stat-label {
   display: block;
   font-size: 0.85rem;
   line-height: 1.35;
-  color: var(--global-text-color-light);
+  color: var(--prj-muted);
 }
 
 // "How I work" cards: one column on phones, 2 × 2 from 768px
@@ -282,7 +363,7 @@ html[data-theme="dark"] {
   margin: 0.6rem 0 0;
   padding-left: 1.2rem;
   font-size: 0.85rem;
-  color: var(--global-text-color-light);
+  color: var(--prj-muted);
 
   li {
     margin-bottom: 0.25rem;
@@ -334,7 +415,7 @@ html[data-theme="dark"] {
 }
 
 .prj-text-muted {
-  fill: var(--global-text-color-light);
+  fill: var(--prj-muted);
   font-size: 11px;
 }
 
@@ -354,13 +435,17 @@ html[data-theme="dark"] {
 }
 
 .prj-tip-date {
-  color: var(--global-text-color-light);
+  color: var(--prj-muted);
   font-size: 0.75rem;
 }
 
 .prj-caption {
   font-size: 0.85rem;
-  color: var(--global-text-color-light);
+  color: var(--prj-muted);
+}
+
+figcaption.prj-caption {
+  margin-top: 0.4rem; // the same gap under a photo, a clip and the YouTube player
 }
 
 // al-folio gives every span the body text color; inside the gray captions and stat
@@ -384,6 +469,7 @@ html[data-theme="dark"] {
 
   img,
   video {
+    display: block;
     width: 100%;
     height: auto;
     border-radius: 0.4rem;
@@ -423,6 +509,36 @@ html[data-theme="dark"] {
     aspect-ratio: 16 / 9;
     border: 0;
     border-radius: 0.4rem;
+  }
+}
+
+// Links that start the embedded video at a scene: one line that wraps between items
+.prj-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem 1.1rem;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+
+  a {
+    white-space: nowrap;
+  }
+
+  strong {
+    color: inherit;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .prj-jumps {
+    gap: 0 1.1rem;
+
+    a {
+      display: inline-block;
+      padding: 0.6rem 0;
+    }
   }
 }
 
@@ -473,13 +589,18 @@ html[data-theme="dark"] {
       content: attr(data-label);
       display: block;
       font-size: 0.75rem;
-      color: var(--global-text-color-light);
+      color: var(--prj-muted);
     }
 
     td:first-child {
       font-weight: 500;
     }
   }
+}
+
+// Room before a heading that follows a collapsed block directly
+.prj-log + h2 {
+  margin-top: 2rem;
 }
 
 .prj-log {
@@ -491,6 +612,21 @@ html[data-theme="dark"] {
   td:first-child {
     white-space: nowrap; // the date column
   }
+}
+
+// Link to the Korean summary, under the page description
+.prj-kolink {
+  margin-bottom: 0.75rem;
+  font-size: 0.92rem;
+}
+
+// Jump targets stay clear of the fixed navigation bar
+.prj-ko {
+  scroll-margin-top: 5rem;
+}
+
+.prj-embed {
+  scroll-margin-top: 8.5rem;
 }
 
 .prj-ko {
@@ -509,7 +645,7 @@ html[data-theme="dark"] {
 
   .prj-more-title {
     margin-bottom: 0.35rem;
-    color: var(--global-text-color-light);
+    color: var(--prj-muted);
   }
 
   ul {

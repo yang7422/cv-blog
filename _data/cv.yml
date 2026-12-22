@@ -37,79 +37,79 @@ cv:
           - 'Advised by Prof. <span class="nobr">Eung-Hyuk</span>&nbsp;Lee'
     Publications:
       - title: 'Commerge: <span class="nobr">Communication-Efficient</span>, Robust, and Fast LiDAR Map Merging Framework for <span class="nobr">Multi-Robot</span> Coordination in <span class="nobr">Resource-Constrained</span>&nbsp;Scenarios'
-        publisher: '<span class="nobr">International Journal</span>&nbsp;· <span class="nobr">IJRR</span>&nbsp;·&nbsp;<span class="nobr">Sep. 2026</span>'
+        publisher: '<span class="nobr">International Journal</span>&nbsp;· <span class="nobr">IJRR</span>&nbsp;· <span class="nobr">Sep. 2026</span>'
         releaseDate: "2026-09"
         url: "https://doi.org/10.1177/02783649261464202"
-        summary: '<span class="nobr">Hogyun Kim</span>, <span class="nobr">Jiwon Choi</span>, <span class="nobr">Juwon Kim</span>, <span class="nobr">**Geonmo Yang**</span>, <span class="nobr">Seokhwan Jeong</span>, <span class="nobr">Hyungtae Lim<sup>†</sup></span>,&nbsp;<span class="nobr">Younggun Cho<sup>†</sup></span>'
+        summary: '<span class="nobr">Hogyun Kim</span>, <span class="nobr">Jiwon Choi</span>, <span class="nobr">Juwon Kim</span>, <span class="nobr">**Geonmo Yang**</span>, <span class="nobr">Seokhwan Jeong</span>, <span class="nobr">Hyungtae Lim<sup>†</sup></span>, <span class="nobr">Younggun Cho<sup>†</sup></span>'
       - title: '<span class="nobr">SKiD-SLAM</span>: <span class="nobr">Resource-Aware</span> Distributed Multirobot LiDAR SLAM for Planetary Missions With Field Deployments at Analog&nbsp;Sites'
-        publisher: '<span class="nobr">International Journal</span>&nbsp;· <span class="nobr">IEEE T-FR</span>&nbsp;·&nbsp;<span class="nobr">Aug. 2026</span>'
+        publisher: '<span class="nobr">International Journal</span>&nbsp;· <span class="nobr">IEEE T-FR</span>&nbsp;· <span class="nobr">Aug. 2026</span>'
         releaseDate: "2026-08"
         url: "https://doi.org/10.1109/TFR.2026.3721725"
-        summary: '<span class="nobr">Hogyun Kim</span>, <span class="nobr">Juwon Kim</span>, <span class="nobr">Dongjin Cho</span>, <span class="nobr">Jiwon Choi</span>, <span class="nobr">**Geonmo Yang**</span>, <span class="nobr">Seokhwan Jeong</span>, <span class="nobr">Jiyun Lee</span>, <span class="nobr">Miryeong Park</span>, <span class="nobr">Hyungtae Lim<sup>†</sup></span>,&nbsp;<span class="nobr">Younggun Cho<sup>†</sup></span>'
+        summary: '<span class="nobr">Hogyun Kim</span>, <span class="nobr">Juwon Kim</span>, <span class="nobr">Dongjin Cho</span>, <span class="nobr">Jiwon Choi</span>, <span class="nobr">**Geonmo Yang**</span>, <span class="nobr">Seokhwan Jeong</span>, <span class="nobr">Jiyun Lee</span>, <span class="nobr">Miryeong Park</span>, <span class="nobr">Hyungtae Lim<sup>†</sup></span>, <span class="nobr">Younggun Cho<sup>†</sup></span>'
       - title: '<span class="nobr">Freeze-Frame</span> With StaticNeRF: <span class="nobr">Uncertainty-Guided</span> NeRF Map Reconstruction in Dynamic&nbsp;Scenes'
-        publisher: '<span class="nobr">International Journal</span>&nbsp;· <span class="nobr">IEEE RA-L</span>&nbsp;·&nbsp;<span class="nobr">Jan. 2026</span>'
+        publisher: '<span class="nobr">International Journal</span>&nbsp;· <span class="nobr">IEEE RA-L</span>&nbsp;· <span class="nobr">Jan. 2026</span>'
         releaseDate: "2026-01"
         url: "https://doi.org/10.1109/LRA.2025.3632068"
-        summary: '<span class="nobr">Juhui Lee</span>, <span class="nobr">**Geonmo Yang**</span>, <span class="nobr">Seungjun Ma</span>,&nbsp;<span class="nobr">Younggun Cho</span>'
+        summary: '<span class="nobr">Juhui Lee</span>, <span class="nobr">**Geonmo Yang**</span>, <span class="nobr">Seungjun Ma</span>, <span class="nobr">Younggun Cho</span>'
       - title: 'TRIDENT: Efficient <span class="nobr">Triple-Task</span> Learning of Dehazing, Depth, and Uncertainty Estimation for Underwater <span class="nobr">3-D</span> Robot Visual&nbsp;Perception'
-        publisher: '<span class="nobr">International Journal</span>&nbsp;· <span class="nobr">IEEE Sensors J.</span>&nbsp;·&nbsp;<span class="nobr">Jan. 2025</span>'
+        publisher: '<span class="nobr">International Journal</span>&nbsp;· <span class="nobr">IEEE Sensors J.</span>&nbsp;· <span class="nobr">Jan. 2025</span>'
         releaseDate: "2025-01"
         url: "https://doi.org/10.1109/JSEN.2024.3488495"
-        summary: '<span class="nobr">**Geonmo Yang**</span>,&nbsp;<span class="nobr">Younggun Cho</span>'
+        summary: '<span class="nobr">**Geonmo Yang**</span>, <span class="nobr">Younggun Cho</span>'
       - title: '<span class="nobr">Joint-ID</span>: <span class="nobr">Transformer-Based</span> Joint Image Enhancement and Depth Estimation for Underwater&nbsp;Environments'
-        publisher: '<span class="nobr">International Journal</span>&nbsp;· <span class="nobr">IEEE Sensors J.</span>&nbsp;·&nbsp;<span class="nobr">Feb. 2024</span>'
+        publisher: '<span class="nobr">International Journal</span>&nbsp;· <span class="nobr">IEEE Sensors J.</span>&nbsp;· <span class="nobr">Feb. 2024</span>'
         releaseDate: "2024-02"
         url: "https://doi.org/10.1109/JSEN.2023.3338730"
-        summary: '<span class="nobr">**Geonmo Yang**</span>, <span class="nobr">Gilhwan Kang</span>, <span class="nobr">Juhui Lee</span>,&nbsp;<span class="nobr">Younggun Cho</span>'
+        summary: '<span class="nobr">**Geonmo Yang**</span>, <span class="nobr">Gilhwan Kang</span>, <span class="nobr">Juhui Lee</span>, <span class="nobr">Younggun Cho</span>'
       - title: 'Sparse <span class="nobr">Depth-Guided</span> Image Enhancement Using Incremental GP with Informative Point&nbsp;Selection'
-        publisher: '<span class="nobr">International Journal</span>&nbsp;· <span class="nobr">MDPI Sensors</span>&nbsp;·&nbsp;<span class="nobr">Jan. 2023</span>'
+        publisher: '<span class="nobr">International Journal</span>&nbsp;· <span class="nobr">MDPI Sensors</span>&nbsp;· <span class="nobr">Jan. 2023</span>'
         releaseDate: "2023-01"
         url: "https://doi.org/10.3390/s23031212"
-        summary: '<span class="nobr">**Geonmo Yang<sup>*</sup>**</span>, <span class="nobr">Juhui Lee<sup>*</sup></span>, <span class="nobr">Ayoung Kim</span>,&nbsp;<span class="nobr">Younggun Cho</span>'
+        summary: '<span class="nobr">**Geonmo Yang<sup>*</sup>**</span>, <span class="nobr">Juhui Lee<sup>*</sup></span>, <span class="nobr">Ayoung Kim</span>, <span class="nobr">Younggun Cho</span>'
       - title: '<span class="nobr">KISS-IMU</span>: <span class="nobr">Self-supervised</span> Inertial Odometry with <span class="nobr">Motion-balanced</span> Learning and <span class="nobr">Uncertainty-aware</span>&nbsp;Inference'
-        publisher: '<span class="nobr">International Conference</span>&nbsp;· <span class="nobr">IEEE ICRA 2026</span>&nbsp;·&nbsp;<span class="nobr">Jun. 2026</span>'
+        publisher: '<span class="nobr">International Conference</span>&nbsp;· <span class="nobr">IEEE ICRA 2026</span>&nbsp;· <span class="nobr">Jun. 2026</span>'
         releaseDate: "2026-06"
         url: "https://doi.org/10.1109/ICRA57385.2026.11697039"
         summary: '<span class="nobr">Jiwon Choi</span>, <span class="nobr">Hogyun Kim</span>, <span class="nobr">**Geonmo Yang**</span>, <span class="nobr">Juhui Lee</span>, <span class="nobr">Younggun Cho</span>&nbsp;<span class="nobr">· <i class="fa-solid fa-trophy"></i> Finalist</span>, Best Paper Award on Robot&nbsp;Perception'
       - title: 'GSAT: Geometric Traversability Estimation using <span class="nobr">Self-supervised</span> Learning with Anomaly Detection for Diverse&nbsp;Terrains'
-        publisher: '<span class="nobr">International Conference</span>&nbsp;· <span class="nobr">IEEE ICRA 2026</span>&nbsp;·&nbsp;<span class="nobr">Jun. 2026</span>'
+        publisher: '<span class="nobr">International Conference</span>&nbsp;· <span class="nobr">IEEE ICRA 2026</span>&nbsp;· <span class="nobr">Jun. 2026</span>'
         releaseDate: "2026-06"
         url: "https://doi.org/10.1109/ICRA57385.2026.11696156"
-        summary: '<span class="nobr">Dongjin Cho</span>, <span class="nobr">Miryeong Park</span>, <span class="nobr">Juhui Lee</span>, <span class="nobr">**Geonmo Yang**</span>,&nbsp;<span class="nobr">Younggun Cho</span>'
+        summary: '<span class="nobr">Dongjin Cho</span>, <span class="nobr">Miryeong Park</span>, <span class="nobr">Juhui Lee</span>, <span class="nobr">**Geonmo Yang**</span>, <span class="nobr">Younggun Cho</span>'
       - title: '<span class="nobr">RA-LLO</span>: Robust Adaptive <span class="nobr">Legged-LiDAR</span> Odometry With Gaussian Process Motion Prior Over Error&nbsp;States'
-        publisher: '<span class="nobr">International Conference</span>&nbsp;· <span class="nobr">ICCAS 2025</span>&nbsp;·&nbsp;<span class="nobr">Nov. 2025</span>'
+        publisher: '<span class="nobr">International Conference</span>&nbsp;· <span class="nobr">ICCAS 2025</span>&nbsp;· <span class="nobr">Nov. 2025</span>'
         releaseDate: "2025-11"
         url: "https://doi.org/10.23919/ICCAS66577.2025.11301240"
-        summary: '<span class="nobr">Juwon Kim</span>, <span class="nobr">Jungwoo Lee</span>, <span class="nobr">**Geonmo Yang**</span>,&nbsp;<span class="nobr">Younggun Cho</span>'
+        summary: '<span class="nobr">Juwon Kim</span>, <span class="nobr">Jungwoo Lee</span>, <span class="nobr">**Geonmo Yang**</span>, <span class="nobr">Younggun Cho</span>'
       - title: "PoLaRIS Dataset: A Maritime Object Detection and Tracking Dataset in Pohang&nbsp;Canal"
-        publisher: '<span class="nobr">International Conference</span>&nbsp;· <span class="nobr">IEEE ICRA 2025</span>&nbsp;·&nbsp;<span class="nobr">May 2025</span>'
+        publisher: '<span class="nobr">International Conference</span>&nbsp;· <span class="nobr">IEEE ICRA 2025</span>&nbsp;· <span class="nobr">May 2025</span>'
         releaseDate: "2025-05"
         url: "https://doi.org/10.1109/ICRA55743.2025.11128583"
-        summary: '<span class="nobr">Jiwon Choi<sup>*</sup></span>, <span class="nobr">Dongjin Cho<sup>*</sup></span>, <span class="nobr">Gihyeon Lee</span>, <span class="nobr">Hogyun Kim</span>, <span class="nobr">**Geonmo Yang**</span>, <span class="nobr">Joowan Kim</span>,&nbsp;<span class="nobr">Younggun Cho</span>'
+        summary: '<span class="nobr">Jiwon Choi<sup>*</sup></span>, <span class="nobr">Dongjin Cho<sup>*</sup></span>, <span class="nobr">Gihyeon Lee</span>, <span class="nobr">Hogyun Kim</span>, <span class="nobr">**Geonmo Yang**</span>, <span class="nobr">Joowan Kim</span>, <span class="nobr">Younggun Cho</span>'
       - title: '<span class="nobr">SKiD-SLAM</span>: Robust, Lightweight, and Distributed <span class="nobr">Multi-Robot</span> LiDAR SLAM in <span class="nobr">Resource-Constrained</span> Field&nbsp;Environments'
-        publisher: '<span class="nobr">International Conference</span>&nbsp;· <span class="nobr">IEEE ICRA 2025 Workshop <span class="nobr">(Field Robotics)</span></span>&nbsp;·&nbsp;<span class="nobr">May 2025</span>'
+        publisher: '<span class="nobr">International Conference</span>&nbsp;· <span class="nobr">IEEE ICRA 2025 Workshop</span> <span class="nobr">(Field Robotics)</span>&nbsp;· <span class="nobr">May 2025</span>'
         releaseDate: "2025-05"
-        summary: '<span class="nobr">Hogyun Kim</span>, <span class="nobr">Jiwon Choi</span>, <span class="nobr">Juwon Kim</span>, <span class="nobr">**Geonmo Yang**</span>, <span class="nobr">Dongjin Cho</span>, <span class="nobr">Hyungtae Lim<sup>†</sup></span>,&nbsp;<span class="nobr">Younggun Cho<sup>†</sup></span>&nbsp;<span class="nobr">· <i class="fa-solid fa-star"></i> Spotlight</span>'
+        summary: '<span class="nobr">Hogyun Kim</span>, <span class="nobr">Jiwon Choi</span>, <span class="nobr">Juwon Kim</span>, <span class="nobr">**Geonmo Yang**</span>, <span class="nobr">Dongjin Cho</span>, <span class="nobr">Hyungtae Lim<sup>†</sup></span>, <span class="nobr">Younggun Cho<sup>†</sup></span>&nbsp;<span class="nobr">· <i class="fa-solid fa-star"></i> Spotlight</span>'
       - title: "StaticNeRF: Neural Implicit Static Mapping and Localization in Dynamic&nbsp;Environments"
-        publisher: '<span class="nobr">International Conference</span>&nbsp;· <span class="nobr">IEEE ICRA 2024 Workshop <span class="nobr">(RoboNerF)</span></span>&nbsp;·&nbsp;<span class="nobr">May 2024</span>'
+        publisher: '<span class="nobr">International Conference</span>&nbsp;· <span class="nobr">IEEE ICRA 2024 Workshop</span> <span class="nobr">(RoboNerF)</span>&nbsp;· <span class="nobr">May 2024</span>'
         releaseDate: "2024-05"
-        summary: '<span class="nobr">Juhui Lee</span>, <span class="nobr">Seungjun Ma</span>, <span class="nobr">**Geonmo Yang**</span>,&nbsp;<span class="nobr">Younggun Cho</span>&nbsp;<span class="nobr">· <i class="fa-solid fa-star"></i> Spotlight</span>'
+        summary: '<span class="nobr">Juhui Lee</span>, <span class="nobr">Seungjun Ma</span>, <span class="nobr">**Geonmo Yang**</span>, <span class="nobr">Younggun Cho</span>&nbsp;<span class="nobr">· <i class="fa-solid fa-star"></i> Spotlight</span>'
       - title: "Robust Image Processing Techniques for Construction Environment Monitoring Using Underwater&nbsp;Robots"
-        publisher: '<span class="nobr">Domestic Journal</span>&nbsp;· <span class="nobr">JICROS</span>&nbsp;·&nbsp;<span class="nobr">Aug. 2026</span>'
+        publisher: '<span class="nobr">Domestic Journal</span>&nbsp;· <span class="nobr">JICROS</span>&nbsp;· <span class="nobr">Aug. 2026</span>'
         releaseDate: "2026-08"
         url: "https://doi.org/10.5302/J.ICROS.2026.26.0016"
-        summary: '<span class="nobr">Seunghee Yun<sup>*</sup></span>, <span class="nobr">**Geonmo Yang<sup>*</sup>**</span>, <span class="nobr">Juhui Lee</span>, <span class="nobr">Changbeom Park</span>, <span class="nobr">Jeahyung Choi</span>,&nbsp;<span class="nobr">Younggun Cho</span>'
+        summary: '<span class="nobr">Seunghee Yun<sup>*</sup></span>, <span class="nobr">**Geonmo Yang<sup>*</sup>**</span>, <span class="nobr">Juhui Lee</span>, <span class="nobr">Changbeom Park</span>, <span class="nobr">Jeahyung Choi</span>, <span class="nobr">Younggun Cho</span>'
       - title: '<span class="nobr">IML-SLAM</span>: A <span class="nobr">LiDAR-Inertial</span> SLAM System Considering Vehicle Driving&nbsp;Motion'
-        publisher: '<span class="nobr">Domestic Conference</span>&nbsp;· <span class="nobr">KITS 2025</span>&nbsp;·&nbsp;<span class="nobr">Apr. 2025</span>'
+        publisher: '<span class="nobr">Domestic Conference</span>&nbsp;· <span class="nobr">KITS 2025</span>&nbsp;· <span class="nobr">Apr. 2025</span>'
         releaseDate: "2025-04"
-        summary: '<span class="nobr">Jiwon Choi</span>, <span class="nobr">Hogyun Kim</span>, <span class="nobr">**Geonmo Yang**</span>,&nbsp;<span class="nobr">Younggun Cho</span>'
+        summary: '<span class="nobr">Jiwon Choi</span>, <span class="nobr">Hogyun Kim</span>, <span class="nobr">**Geonmo Yang**</span>, <span class="nobr">Younggun Cho</span>'
     Manuscripts Under Review:
       - bullet: '**PGSPN: <span class="nobr">Physics-Guided</span> Spatial Propagation Network for <span class="nobr">Sparsity-Robust</span> Underwater Depth Completion** — <span class="nobr">**Geonmo Yang**</span>, <span class="nobr">Juhui Lee</span>, <span class="nobr">Jiwon Choi</span>, <span class="nobr">Jungwoo Lee</span>, <span class="nobr">Ivana Collado-Gonzalez</span>, <span class="nobr">Brendan Englot</span>, <span class="nobr">Younggun Cho</span>&nbsp;· _IEEE JOE_&nbsp;· submitted&nbsp;2026'
       - bullet: '**Not How Many, But How Long: <span class="nobr">Time-Integrated</span> Occupancy for <span class="nobr">LiDAR-based</span> <span class="nobr">Long-term</span> Map Maintenance** — <span class="nobr">**Geonmo Yang**</span>, <span class="nobr">Hogyun Kim</span>, <span class="nobr">Seokhwan Jeong</span>, <span class="nobr">Seunghui Lee</span>, <span class="nobr">Younggun Cho</span>&nbsp;· _IEEE ICRA 2027_&nbsp;· submitted&nbsp;2026'
       - bullet: '**Obcalizer: <span class="nobr">Learning-Free</span> and Stereo <span class="nobr">Vision-based</span> Robust <span class="nobr">3-DoF</span> Object Localization and Tracking for Maritime Environments** — <span class="nobr">Hogyun Kim</span>, <span class="nobr">**Geonmo Yang**</span>, <span class="nobr">Jiwon Choi</span>, <span class="nobr">Younggun Cho</span>&nbsp;· _IEEE <span class="nobr">T-ITS</span>_&nbsp;· submitted&nbsp;2026'
     Patents:
-      - bullet: '**Underwater Image Enhancement and Depth Estimation System** — <span class="nobr">Younggun Cho</span>, <span class="nobr">**Geonmo Yang**</span>, <span class="nobr">Gilhwan Kang</span>, <span class="nobr">Juhui Lee</span>&nbsp;· KR <span class="nobr">10-2928592</span>&nbsp;·&nbsp;Feb.&nbsp;2026'
-      - bullet: '**Image Dehazing System through Sensor Fusion** — <span class="nobr">Younggun Cho</span>, <span class="nobr">**Geonmo Yang**</span>, <span class="nobr">Juhui Lee</span>&nbsp;· KR <span class="nobr">10-2673404</span>&nbsp;·&nbsp;Jun.&nbsp;2024'
+      - bullet: '**Underwater Image Enhancement and Depth Estimation System** — <span class="nobr">Younggun Cho</span>, <span class="nobr">**Geonmo Yang**</span>, <span class="nobr">Gilhwan Kang</span>, <span class="nobr">Juhui Lee</span>&nbsp;· KR <span class="nobr">10-2928592</span>&nbsp;· Feb.&nbsp;2026'
+      - bullet: '**Image Dehazing System through Sensor Fusion** — <span class="nobr">Younggun Cho</span>, <span class="nobr">**Geonmo Yang**</span>, <span class="nobr">Juhui Lee</span>&nbsp;· KR <span class="nobr">10-2673404</span>&nbsp;· Jun.&nbsp;2024'
     Honors and Awards:
       - title: '2nd Place <span class="nobr">(out of 131 teams)</span>, IMU Odometry Challenge, Beyond Exteroception&nbsp;Workshop'
         awarder: "IEEE/RSJ IROS 2026"
@@ -117,7 +117,7 @@ cv:
       - title: 'Finalist, Best Paper Award on Robot Perception&nbsp;<span class="nobr">(KISS-IMU)</span>'
         awarder: "IEEE ICRA 2026"
         date: "2026-06"
-      - title: 'Silver Prize, 32nd Samsung HumanTech Paper Award&nbsp;<span class="nobr">(Mechanical Engineering)</span>'
+      - title: 'Silver Prize, 32nd Samsung HumanTech Paper Award <span class="nobr">(Mechanical Engineering)</span>'
         awarder: "Samsung Electronics"
         date: "2026-02"
       - title: "Grand Prize, Graduate Research&nbsp;Award"
@@ -137,7 +137,7 @@ cv:
         date: "2022-12"
     Experience:
       - company: 'Spatial AI and Robotics <span class="nobr">(SPARO)</span> Lab, Inha&nbsp;University'
-        position: 'Graduate Researcher&nbsp;<span class="nobr">(Integrated Ph.D. Program)</span>'
+        position: 'Graduate Researcher <span class="nobr">(Integrated Ph.D. Program)</span>'
         location: '<span class="nobr">Incheon,</span> <span class="nobr">South Korea</span>'
         start_date: "2022-03"
         end_date: "Present"
@@ -149,7 +149,7 @@ cv:
           - 'Contributed to <span class="nobr">self-supervised</span> inertial odometry (<span class="nobr">KISS-IMU</span>, ICRA 2026 Best Paper Award finalist) and won 2nd place out of 131 teams in the IROS 2026 IMU Odometry&nbsp;Challenge.'
           - "**Keywords:** Robust Perception, State Estimation, LiDAR SLAM, Inertial Odometry, Underwater Vision, Deep&nbsp;Learning"
       - company: 'Riibotics <span class="nobr">(formerly TIM Robotics Co., Ltd.)</span>, Corporate R&D&nbsp;Center'
-        position: 'Robotics Software Engineer&nbsp;<span class="nobr">(Research Intern)</span>'
+        position: 'Robotics Software Engineer <span class="nobr">(Research Intern)</span>'
         location: '<span class="nobr">Siheung,</span> <span class="nobr">South Korea</span>'
         start_date: "2024-09"
         end_date: "2025-02"
@@ -157,8 +157,8 @@ cv:
         highlights:
           - "Researched robust LiDAR SLAM and localization, and developed autonomous driving software for mobile&nbsp;robots."
           - "**Keywords:** LiDAR SLAM, Localization, Robot Autonomous Navigation,&nbsp;ROS"
-      - company: 'IHLAB&nbsp;<span class="nobr">(Intelligent Health-Care Lab)</span>'
-        position: 'Firmware and Circuit Design Engineer&nbsp;<span class="nobr">(Undergraduate Research Intern)</span>'
+      - company: 'IHLAB <span class="nobr">(Intelligent Health-Care Lab)</span>'
+        position: 'Firmware and Circuit Design Engineer <span class="nobr">(Undergraduate Research Intern)</span>'
         location: '<span class="nobr">Bucheon,</span> <span class="nobr">Incheon,</span> <span class="nobr">South Korea</span>'
         start_date: "2019-03"
         end_date: "2022-01"

@@ -2,7 +2,7 @@
 layout: page
 permalink: /publications/
 title: publications
-description: Under review, peer-reviewed publications, and patents. * marks equal contribution.
+description: Under review, peer-reviewed publications, and patents. * marks equal contribution.
 nav: true
 nav_order: 1
 ---
@@ -12,12 +12,12 @@ nav_order: 1
 
 <p class="venue-legend">
   Badge colors —
-  <span style="color:#1e40af">■</span> journal ·
-  <span style="color:#047857">■</span> conference ·
-  <span style="color:#b45309">■</span> workshop ·
-  <span style="color:#6d28d9">■</span> domestic (Korea) ·
-  <span style="color:#64748b">■</span> under review ·
-  <span style="color:#9f1239">■</span> patent
+  <span class="nobr"><span style="color:#1e40af">■</span> journal</span>&nbsp;·
+  <span class="nobr"><span style="color:#047857">■</span> conference</span>&nbsp;·
+  <span class="nobr"><span style="color:#b45309">■</span> workshop</span>&nbsp;·
+  <span class="nobr"><span style="color:#6d28d9">■</span> domestic (Korea)</span>&nbsp;·
+  <span class="nobr"><span style="color:#64748b">■</span> under review</span>&nbsp;·
+  <span class="nobr"><span style="color:#9f1239">■</span> patent</span>
 </p>
 
 <!-- Bibsearch Feature -->

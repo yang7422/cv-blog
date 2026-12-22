@@ -1,23 +1,27 @@
 {%- comment -%}
   Line breaks that the theme's own templates (publication entries, news) cannot be told about:
-  hyphenated words such as SKiD-SLAM, KISS-IMU or 10-2928592 stay whole, and a news date
-  ("Oct 01, 2026") stays on one line. Included at the end of _pages/about.md, ko.md and
-  publications.md; it runs once the page is parsed, so it also reaches the news and the
-  selected papers that the layout adds after the page content.
+  hyphenated words such as SKiD-SLAM, KISS-IMU or 10-2928592 stay whole, and a date ("Oct 01,
+  2026", "Feb. 12, 2026") or an author's name stays on one line. Included at the end of
+  _pages/about.md, ko.md, news.md and publications.md; it runs once the page is parsed, so it also reaches the news and the
+  selected papers that the layout adds after the page content. "root" limits it to one part of
+  the page: the cards on projects.md, and the title on each project page (prj_more.liquid).
 {%- endcomment -%}
 <script>
   (function () {
     if (window.__glueWords) return;
     window.__glueWords = true;
     function run() {
-      var root = document.querySelector('.post') || document.body;
+      var root = document.querySelector('{{ include.root | default: '.post' }}') || document.body;
       var has = /[A-Za-z0-9]-[A-Za-z0-9]/;
       var word = /[A-Za-z0-9][A-Za-z0-9.+\/]*(?:-[A-Za-z0-9.+\/]*[A-Za-z0-9])+/g;
+      var date = /\b((?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?)\s+(\d{1,2},)\s+(\d{4})\b/g;
       var nodes = [];
       var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
       for (var n = walker.nextNode(); n; n = walker.nextNode()) {
         var p = n.parentElement;
         if (!p || p.closest('script, style, pre, code, textarea, svg, .nobr')) continue;
+        if (date.test(n.nodeValue)) n.nodeValue = n.nodeValue.replace(date, '$1\u00a0$2\u00a0$3');
+        date.lastIndex = 0;
         if (has.test(n.nodeValue)) nodes.push(n);
       }
       nodes.forEach(function (n) {
@@ -36,6 +40,15 @@
         }
         if (last < text.length) frag.appendChild(document.createTextNode(text.slice(last)));
         n.parentNode.replaceChild(frag, n);
+      });
+      Array.prototype.forEach.call(root.querySelectorAll('.publications .author'), function (a) {
+        var names = document.createTreeWalker(a, NodeFilter.SHOW_TEXT);
+        for (var t = names.nextNode(); t; t = names.nextNode()) {
+          if (t.parentElement.closest('.more-authors')) continue; // the theme compares this text on click
+          t.nodeValue = t.nodeValue.replace(/(\S+)\s+(?=(\S+))/g, function (all, x, y) {
+            return /,$/.test(x) || x === 'and' || y === 'and' ? all : x + '\u00a0';
+          });
+        }
       });
       Array.prototype.forEach.call(root.querySelectorAll('.news th'), function (th) {
         if (th.children.length === 0) th.textContent = th.textContent.trim().replace(/\s+/g, '\u00a0');

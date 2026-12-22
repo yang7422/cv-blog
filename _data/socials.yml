@@ -1,7 +1,7 @@
 # this file contains the social media links and usernames of the author
 # the socials will be displayed in the order they are defined here
 # for more information, please refer to the documentation of jekyll-socials plugin: https://github.com/george-gca/jekyll-socials
-# cv_pdf: /assets/pdf/geonmo_yang_cv.pdf # TODO: enable once the CV PDF is generated
+cv_pdf: /assets/pdf/Geonmo_Yang_CV.pdf # built by bin/sync-cv, without the phone number
 email: ygm7422@gmail.com # your email address
 scholar_userid: kiBTkqMAAAAJ # Google Scholar ID (same profile linked from the SPARO lab page)
 orcid_id: 0009-0009-1273-9631 # ORCID iD (as printed in my JICROS manuscript)
